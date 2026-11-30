@@ -29,3 +29,9 @@ Hardware exploration, reverse engineering, software experiments, and whatever co
 No fixed goals. No deadlines. No predetermined outcome.
 
 Just engineering for fun.
+
+## Two Weeks Later — November 30, 2026
+
+Proprietary SIR88 protocol reverse-engineered.
+
+![SIR88 Control Panel](SIR88-Protocol-Reverse-Engineering/SIR88_Control_Panel.png)
