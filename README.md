@@ -32,6 +32,14 @@ Just engineering for fun.
 
 ## Two Weeks Later — November 30, 2026
 
+### CRACKED! CNI SIR88
+
 Proprietary SIR88 protocol reverse-engineered.
 
 ![SIR88 Control Panel](SIR88-Protocol-Reverse-Engineering/SIR88_Control_Panel.png)
+
+### Video Demonstration
+
+https://github.com/user-attachments/assets/33c710a2-42e3-4f62-ba7d-ce1c4f124e2a
+
+[▶ Watch on TikTok](https://vt.tiktok.com/ZSsH58crL/)
