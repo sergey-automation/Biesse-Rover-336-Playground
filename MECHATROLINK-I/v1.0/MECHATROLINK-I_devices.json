@@ -1,0 +1,57 @@
+{
+  "schema_version": "1.0",
+  "protocol": "MECHATROLINK-I",
+  "notes_ru": [
+    "C — предварительное обозначение оси поворота инструмента.",
+    "Адреса приводов пока не подтверждены.",
+    "Модели X, Y, Z перенесены из предыдущего обсуждения; исходные шильдики повторно не проверены.",
+    "Модель C: SGDB-02VN, по маркировке на фотографии; дополнительный суффикс не подтверждён."
+  ],
+  "devices": [
+    {
+      "axis": "X",
+      "description_ru": "Линейная ось X",
+      "address": null,
+      "model": "SGDB-20VN-Y1"
+    },
+    {
+      "axis": "Y",
+      "description_ru": "Линейная ось Y",
+      "address": null,
+      "model": "SGDB-15VN-Y1"
+    },
+    {
+      "axis": "Z",
+      "description_ru": "Линейная ось Z",
+      "address": null,
+      "model": "SGDB-05VN-Y1",
+      "motor": {
+        "manufacturer": "Yaskawa",
+        "model": "USAGED-05VBE11",
+        "rated_power_W": 450,
+        "rated_torque_Nm": 2.84,
+        "rated_speed_rpm": 1500,
+        "rated_voltage_V": 200,
+        "rated_current_A": 3.8,
+        "duty": "CONT.",
+        "insulation_class": "F",
+        "holding_brake": null,
+        "source_ru": "Фотография шильдика двигателя оси Z от 04.12.2026"
+      },
+      "encoder": {
+        "model": "UTOPH-81AWFHD",
+        "model_on_motor_nameplate": "UTOPH-81AWF",
+        "type": "incremental",
+        "pulses_per_revolution": 8192,
+        "counts_per_revolution": null,
+        "source_ru": "Фотографии шильдиков двигателя и энкодера оси Z от 04.12.2026"
+      }
+    },
+    {
+      "axis": "C",
+      "description_ru": "Поворот инструмента",
+      "address": null,
+      "model": "SGDB-02VN"
+    }
+  ]
+}

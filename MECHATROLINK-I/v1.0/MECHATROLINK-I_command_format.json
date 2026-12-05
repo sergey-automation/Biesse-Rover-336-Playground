@@ -1,0 +1,4794 @@
+{
+  "schema_version": "1.1",
+  "protocol": "MECHATROLINK-I",
+  "device_family": "Yaskawa Sigma-I SGDB-...N",
+  "command_list_file": "MECHATROLINK-I_command_list.json",
+  "source": {
+    "document": "SIE-S800-26.4C",
+    "sections": [
+      "6.3",
+      "6.4",
+      "6.5"
+    ],
+    "url": "https://www.yaskawa.com/delegate/getAttachment?cmd=documents&documentId=SIE-S800-26.4&documentName=sie-s800-26_4c_3_0.pdf",
+    "missing_references": [
+      "SIE-S800-26.1",
+      "SIE-S800-26.2"
+    ]
+  },
+  "format_conventions": {
+    "offset_base": 0,
+    "offset_origin_ru": "Первый байт прикладных данных команды (байт 1 в руководстве); не начало физического кадра.",
+    "documented_application_layout_bytes": 16,
+    "physical_frame_size_bytes": null,
+    "byte_order": "little_endian",
+    "unknown_field_value": null,
+    "unknown_offsets_ru": "Байты, назначение или требуемое значение которых не определено в просмотренной схеме; не считать нулями.",
+    "ready_for_transmission": false,
+    "notes_ru": [
+      "Смещения от 0 внутри 16-байтной прикладной области.",
+      "D1 — документация SGDB; D2 — документация короткого формата ML-II, используемая по решению проекта; R1 — репозиторий.",
+      "Пустые поля схемы отмечены как unknown_offsets; они не означают автоматически нули.",
+      "Справочник автономного анализа. Передача всех команд отключена."
+    ]
+  },
+  "definitions": {
+    "monitor_types": {
+      "source_page": "6-9",
+      "monitor_1_bit_offset": 0,
+      "monitor_2_bit_offset": 4,
+      "values": [
+        {
+          "code": 0,
+          "name": "POS",
+          "description_ru": "Координата в системе задания",
+          "unit": "reference_units"
+        },
+        {
+          "code": 1,
+          "name": "MPOS",
+          "description_ru": "Механическая координата",
+          "unit": "reference_units"
+        },
+        {
+          "code": 2,
+          "name": "PERR",
+          "description_ru": "Ошибка положения",
+          "unit": "reference_units"
+        },
+        {
+          "code": 3,
+          "name": "APOS",
+          "description_ru": "Абсолютная координата",
+          "unit": "reference_units"
+        },
+        {
+          "code": 4,
+          "name": "LPOS",
+          "description_ru": "Зафиксированная координата счётчика",
+          "unit": "reference_units"
+        },
+        {
+          "code": 5,
+          "name": "IPOS",
+          "description_ru": "Внутренняя координата задания",
+          "unit": "reference_units"
+        },
+        {
+          "code": 6,
+          "name": "TPOS",
+          "description_ru": "Конечная целевая координата",
+          "unit": "reference_units"
+        },
+        {
+          "code": 8,
+          "name": "FSPD",
+          "description_ru": "Фактическая скорость",
+          "unit": "reference_units/s"
+        },
+        {
+          "code": 9,
+          "name": "CSPD",
+          "description_ru": "Заданная скорость",
+          "unit": "reference_units/s"
+        },
+        {
+          "code": 10,
+          "name": "TSPD",
+          "description_ru": "Конечная заданная скорость",
+          "unit": "reference_units/s"
+        },
+        {
+          "code": 11,
+          "name": "TRQ",
+          "description_ru": "Задание момента",
+          "unit": "reference_units"
+        }
+      ],
+      "unused_codes": [
+        7,
+        12,
+        13,
+        14,
+        15
+      ],
+      "bit_width": 4,
+      "bit_source": "R1; D2 3-15"
+    },
+    "acc_dec_filter": {
+      "source_pages": [
+        "6-7",
+        "6-8"
+      ],
+      "bit_offset": 3,
+      "bit_width": 2,
+      "reserved_bits_mask": 231,
+      "reserved_bits_value": 0,
+      "values": {
+        "0": "Линейный",
+        "1": "Экспоненциальный",
+        "2": "S-образный"
+      },
+      "note_ru": "Смена типа только при DEN=1."
+    },
+    "speed_loop": {
+      "source_page": "6-8",
+      "bit_offset": 4,
+      "bit_width": 1,
+      "reserved_bits_mask": 239,
+      "reserved_bits_value": 0,
+      "values": {
+        "0": "PI (переключение через настройки режима)",
+        "1": "P"
+      }
+    },
+    "com_mode": {
+      "source_page": "6-11",
+      "fields": [
+        {
+          "name": "EXMOD",
+          "bit_offset": 0,
+          "bit_width": 1,
+          "values": {
+            "0": "Стандартный",
+            "1": "Расширенный"
+          },
+          "source": "R1"
+        },
+        {
+          "name": "SYNCMOD",
+          "bit_offset": 1,
+          "bit_width": 1,
+          "values": {
+            "0": "Асинхронный",
+            "1": "Синхронный"
+          },
+          "source": "D2 3-8; R1"
+        },
+        {
+          "name": "DTMOD",
+          "bit_offset": 2,
+          "bit_width": 2,
+          "unsupported_values": [
+            2
+          ],
+          "values": {
+            "0": "Одиночная передача",
+            "1": "Непрерывная передача",
+            "2": "Не поддерживается SGDB",
+            "3": "Одиночная передача"
+          },
+          "source": "D1 6-11; D2 3-8"
+        }
+      ],
+      "unknown_bits": [
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    "wdt": {
+      "source": "S4",
+      "sgdb_reference": "S3, 12-9: обновлять WDT каждый коммуникационный цикл",
+      "counter_bits": 4,
+      "counter_modulus": 16,
+      "master_low_nibble": "MN",
+      "master_high_nibble": "SN_echo_RSN",
+      "slave_low_nibble": "RMN_echo_MN",
+      "slave_high_nibble": "RSN",
+      "check_after_synchronous_connection": true,
+      "slave_refresh_also_asynchronous": true,
+      "counter_wrap_us_if_application_cycle_2000us": 32000,
+      "missed_cycles_to_alarm": null,
+      "timeout_us": null
+    },
+    "status_bits": {
+      "source": "D2 3-4; R1",
+      "bits": {
+        "0": "ALM / SVALM: авария",
+        "1": "WARNG: предупреждение",
+        "2": "CMDRDY / COMRDY: готовность",
+        "3": "SVON: серво включено",
+        "4": "PON: силовое питание",
+        "6": "ZPOINT: зона нуля",
+        "7": "PSET / V_CMP",
+        "8": "DEN / ZSPD",
+        "9": "T_LIM",
+        "10": "L_CMP",
+        "11": "NEAR / V_LIM",
+        "12": "P_SOT",
+        "13": "N_SOT"
+      },
+      "unknown_bits": [
+        5,
+        14,
+        15
+      ],
+      "note_ru": "Названия SGDB из раздела 6.5; сопоставление разрядов по D2 и R1."
+    },
+    "alarm_normal": {
+      "value": 153,
+      "source": "D1 6-18; R1"
+    }
+  },
+  "commands": [
+    {
+      "code": "0x00",
+      "name": "NOP",
+      "supported": true,
+      "stage": 1,
+      "format_status": "partial",
+      "source_pages": [
+        "6-4",
+        "6-15",
+        "ML-II 3-3"
+      ],
+      "request": {
+        "size_bytes": 16,
+        "fields": [
+          {
+            "name": "COMMAND",
+            "offset": 0,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Код операции",
+            "source": "D1 6-4/6-5",
+            "fixed_value": 0
+          },
+          {
+            "name": "WDT",
+            "offset": 15,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Контроль обмена",
+            "source": "D2",
+            "definition_ref": "wdt"
+          }
+        ],
+        "unknown_offsets": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14
+        ],
+        "complete": false
+      },
+      "response": {
+        "size_bytes": 16,
+        "fields": [
+          {
+            "name": "COMMAND",
+            "offset": 0,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Код операции",
+            "source": "D1 6-4/6-5",
+            "fixed_value": 0
+          },
+          {
+            "name": "ALARM",
+            "offset": 1,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Код аварии",
+            "source": "D2"
+          },
+          {
+            "name": "STATUS",
+            "offset": 2,
+            "size_bytes": 2,
+            "type": "uint16",
+            "byte_order": "little_endian",
+            "default": null,
+            "description_ru": "",
+            "source": "D2",
+            "definition_ref": "status_bits"
+          },
+          {
+            "name": "RWDT",
+            "offset": 15,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Контроль обмена",
+            "source": "D2",
+            "definition_ref": "wdt"
+          }
+        ],
+        "unknown_offsets": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14
+        ],
+        "complete": false
+      },
+      "ready_for_transmission": false,
+      "notes_ru": [
+        "Формат короткой команды ML-II используется как рабочий аналог; явные поля SGDB имеют приоритет. Пустые позиции схемы не заполняются автоматически.",
+        "В R1 есть сокращённое описание ответа; полный формат взят из D2."
+      ],
+      "format_sources": [
+        "D1",
+        "D2",
+        "R1"
+      ]
+    },
+    {
+      "code": "0x0E",
+      "name": "CONNECT",
+      "supported": true,
+      "stage": 1,
+      "format_status": "partial",
+      "source_pages": [
+        "6-4",
+        "6-11",
+        "ML-II 3-7"
+      ],
+      "request": {
+        "size_bytes": 16,
+        "fields": [
+          {
+            "name": "COMMAND",
+            "offset": 0,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Код операции",
+            "source": "D1 6-4/6-5",
+            "fixed_value": 14
+          },
+          {
+            "name": "VER",
+            "offset": 4,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Версия протокола",
+            "source": "D1 layout; R1 value",
+            "fixed_value": 16
+          },
+          {
+            "name": "COM_MODE",
+            "offset": 5,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "definition_ref": "com_mode",
+            "source": "D1"
+          },
+          {
+            "name": "COM_TIME",
+            "offset": 6,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "min": 2,
+            "max": 32,
+            "unit": null,
+            "source": "D1"
+          },
+          {
+            "name": "WDT",
+            "offset": 15,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Контроль обмена",
+            "source": "D2",
+            "definition_ref": "wdt"
+          }
+        ],
+        "unknown_offsets": [
+          1,
+          2,
+          3,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14
+        ],
+        "complete": false
+      },
+      "response": {
+        "size_bytes": 16,
+        "fields": [
+          {
+            "name": "COMMAND",
+            "offset": 0,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Код операции",
+            "source": "D1 6-4/6-5",
+            "fixed_value": 14
+          },
+          {
+            "name": "ALARM",
+            "offset": 1,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Код аварии",
+            "source": "D2"
+          },
+          {
+            "name": "STATUS",
+            "offset": 2,
+            "size_bytes": 2,
+            "type": "uint16",
+            "byte_order": "little_endian",
+            "default": null,
+            "description_ru": "",
+            "source": "D2",
+            "definition_ref": "status_bits"
+          },
+          {
+            "name": "VER",
+            "offset": 4,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Версия",
+            "source": "R1",
+            "fixed_value": 16
+          },
+          {
+            "name": "COM_MODE",
+            "offset": 5,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "",
+            "source": "D2",
+            "definition_ref": "com_mode"
+          },
+          {
+            "name": "COM_TIME",
+            "offset": 6,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "",
+            "source": "D1 6-11",
+            "min": 2,
+            "max": 32,
+            "unit": null
+          },
+          {
+            "name": "RWDT",
+            "offset": 15,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Контроль обмена",
+            "source": "D2",
+            "definition_ref": "wdt"
+          }
+        ],
+        "unknown_offsets": [
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14
+        ],
+        "complete": false
+      },
+      "ready_for_transmission": false,
+      "notes_ru": [
+        "Формат короткой команды ML-II используется как рабочий аналог; явные поля SGDB имеют приоритет. Пустые позиции схемы не заполняются автоматически.",
+        "Единица COM_TIME для ML-I остаётся неизвестной."
+      ],
+      "format_sources": [
+        "D1",
+        "D2",
+        "R1"
+      ]
+    },
+    {
+      "code": "0x0D",
+      "name": "SYNC_SET",
+      "supported": true,
+      "stage": 1,
+      "format_status": "partial",
+      "source_pages": [
+        "6-4",
+        "ML-II 3-9"
+      ],
+      "request": {
+        "size_bytes": 16,
+        "fields": [
+          {
+            "name": "COMMAND",
+            "offset": 0,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Код операции",
+            "source": "D1 6-4/6-5",
+            "fixed_value": 13
+          },
+          {
+            "name": "WDT",
+            "offset": 15,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Контроль обмена",
+            "source": "D2",
+            "definition_ref": "wdt"
+          }
+        ],
+        "unknown_offsets": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14
+        ],
+        "complete": false
+      },
+      "response": {
+        "size_bytes": 16,
+        "fields": [
+          {
+            "name": "COMMAND",
+            "offset": 0,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Код операции",
+            "source": "D1 6-4/6-5",
+            "fixed_value": 13
+          },
+          {
+            "name": "ALARM",
+            "offset": 1,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Код аварии",
+            "source": "D2"
+          },
+          {
+            "name": "STATUS",
+            "offset": 2,
+            "size_bytes": 2,
+            "type": "uint16",
+            "byte_order": "little_endian",
+            "default": null,
+            "description_ru": "",
+            "source": "D2",
+            "definition_ref": "status_bits"
+          },
+          {
+            "name": "RWDT",
+            "offset": 15,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Контроль обмена",
+            "source": "D2",
+            "definition_ref": "wdt"
+          }
+        ],
+        "unknown_offsets": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14
+        ],
+        "complete": false
+      },
+      "ready_for_transmission": false,
+      "notes_ru": [
+        "Формат короткой команды ML-II используется как рабочий аналог; явные поля SGDB имеют приоритет. Пустые позиции схемы не заполняются автоматически."
+      ],
+      "format_sources": [
+        "D1",
+        "D2",
+        "R1"
+      ]
+    },
+    {
+      "code": "0x0F",
+      "name": "DISCONNECT",
+      "supported": true,
+      "stage": 1,
+      "format_status": "partial",
+      "source_pages": [
+        "6-4",
+        "6-15",
+        "ML-II 3-6"
+      ],
+      "request": {
+        "size_bytes": 16,
+        "fields": [
+          {
+            "name": "COMMAND",
+            "offset": 0,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Код операции",
+            "source": "D1 6-4/6-5",
+            "fixed_value": 15
+          },
+          {
+            "name": "WDT",
+            "offset": 15,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Контроль обмена",
+            "source": "D2",
+            "definition_ref": "wdt"
+          }
+        ],
+        "unknown_offsets": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14
+        ],
+        "complete": false
+      },
+      "response": {
+        "size_bytes": 16,
+        "fields": [
+          {
+            "name": "COMMAND",
+            "offset": 0,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Код операции",
+            "source": "D1 6-4/6-5",
+            "fixed_value": 15
+          },
+          {
+            "name": "ALARM",
+            "offset": 1,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Код аварии",
+            "source": "D2"
+          },
+          {
+            "name": "STATUS",
+            "offset": 2,
+            "size_bytes": 2,
+            "type": "uint16",
+            "byte_order": "little_endian",
+            "default": null,
+            "description_ru": "",
+            "source": "D2",
+            "definition_ref": "status_bits"
+          },
+          {
+            "name": "RWDT",
+            "offset": 15,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Контроль обмена",
+            "source": "D2",
+            "definition_ref": "wdt"
+          }
+        ],
+        "unknown_offsets": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14
+        ],
+        "complete": false
+      },
+      "ready_for_transmission": false,
+      "notes_ru": [
+        "Формат короткой команды ML-II используется как рабочий аналог; явные поля SGDB имеют приоритет. Пустые позиции схемы не заполняются автоматически."
+      ],
+      "format_sources": [
+        "D1",
+        "D2",
+        "R1"
+      ]
+    },
+    {
+      "code": "0x03",
+      "name": "ID_RD",
+      "supported": true,
+      "stage": 1,
+      "format_status": "partial",
+      "source_pages": [
+        "6-4",
+        "6-13",
+        "6-14",
+        "ML-II 3-10"
+      ],
+      "request": {
+        "size_bytes": 16,
+        "fields": [
+          {
+            "name": "COMMAND",
+            "offset": 0,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Код операции",
+            "source": "D1 6-4/6-5",
+            "fixed_value": 3
+          },
+          {
+            "name": "DEVICE_CODE",
+            "offset": 4,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "allowed_values": [
+              0,
+              2
+            ],
+            "description_ru": "0 — тип устройства; 2 — версия ПО",
+            "source": "D1"
+          },
+          {
+            "name": "OFFSET",
+            "offset": 5,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Смещение в идентификаторе",
+            "source": "D1"
+          },
+          {
+            "name": "SIZE",
+            "offset": 6,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Размер запрашиваемой части",
+            "source": "D1"
+          },
+          {
+            "name": "WDT",
+            "offset": 15,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Контроль обмена",
+            "source": "D2",
+            "definition_ref": "wdt"
+          }
+        ],
+        "unknown_offsets": [
+          1,
+          2,
+          3,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14
+        ],
+        "complete": false
+      },
+      "response": {
+        "size_bytes": 16,
+        "fields": [
+          {
+            "name": "COMMAND",
+            "offset": 0,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Код операции",
+            "source": "D1 6-4/6-5",
+            "fixed_value": 3
+          },
+          {
+            "name": "ALARM",
+            "offset": 1,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Код аварии",
+            "source": "D2"
+          },
+          {
+            "name": "STATUS",
+            "offset": 2,
+            "size_bytes": 2,
+            "type": "uint16",
+            "byte_order": "little_endian",
+            "default": null,
+            "description_ru": "",
+            "source": "D2",
+            "definition_ref": "status_bits"
+          },
+          {
+            "name": "DEVICE_CODE",
+            "offset": 4,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Тип идентификатора",
+            "source": "D2"
+          },
+          {
+            "name": "OFFSET",
+            "offset": 5,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Смещение",
+            "source": "D2"
+          },
+          {
+            "name": "SIZE",
+            "offset": 6,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Количество байтов",
+            "source": "D2"
+          },
+          {
+            "name": "ID",
+            "offset": 7,
+            "size_bytes": 8,
+            "type": "bytes",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "",
+            "source": "D2"
+          },
+          {
+            "name": "RWDT",
+            "offset": 15,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Контроль обмена",
+            "source": "D2",
+            "definition_ref": "wdt"
+          }
+        ],
+        "unknown_offsets": [],
+        "complete": true
+      },
+      "ready_for_transmission": false,
+      "notes_ru": [
+        "Формат короткой команды ML-II используется как рабочий аналог; явные поля SGDB имеют приоритет. Пустые позиции схемы не заполняются автоматически.",
+        "SGDB поддерживает только DEVICE_CODE 0x00 и 0x02."
+      ],
+      "format_sources": [
+        "D1",
+        "D2",
+        "R1"
+      ]
+    },
+    {
+      "code": "0x01",
+      "name": "PRM_RD",
+      "supported": true,
+      "stage": 1,
+      "format_status": "partial",
+      "source_pages": [
+        "6-4",
+        "ML-II 3-22"
+      ],
+      "request": {
+        "size_bytes": 16,
+        "fields": [
+          {
+            "name": "COMMAND",
+            "offset": 0,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Код операции",
+            "source": "D1 6-4/6-5",
+            "fixed_value": 1
+          },
+          {
+            "name": "NO",
+            "offset": 4,
+            "size_bytes": 2,
+            "type": "uint16",
+            "byte_order": "little_endian",
+            "default": null,
+            "description_ru": "Номер параметра",
+            "source": "D2"
+          },
+          {
+            "name": "SIZE",
+            "offset": 6,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Размер значения в байтах",
+            "source": "D2"
+          },
+          {
+            "name": "WDT",
+            "offset": 15,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Контроль обмена",
+            "source": "D2",
+            "definition_ref": "wdt"
+          }
+        ],
+        "unknown_offsets": [
+          1,
+          2,
+          3,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14
+        ],
+        "complete": false
+      },
+      "response": {
+        "size_bytes": 16,
+        "fields": [
+          {
+            "name": "COMMAND",
+            "offset": 0,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Код операции",
+            "source": "D1 6-4/6-5",
+            "fixed_value": 1
+          },
+          {
+            "name": "ALARM",
+            "offset": 1,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Код аварии",
+            "source": "D2"
+          },
+          {
+            "name": "STATUS",
+            "offset": 2,
+            "size_bytes": 2,
+            "type": "uint16",
+            "byte_order": "little_endian",
+            "default": null,
+            "description_ru": "",
+            "source": "D2",
+            "definition_ref": "status_bits"
+          },
+          {
+            "name": "NO",
+            "offset": 4,
+            "size_bytes": 2,
+            "type": "uint16",
+            "byte_order": "little_endian",
+            "default": null,
+            "description_ru": "Номер параметра",
+            "source": "D2"
+          },
+          {
+            "name": "SIZE",
+            "offset": 6,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Размер значения в байтах",
+            "source": "D2"
+          },
+          {
+            "name": "PARAMETER",
+            "offset": 7,
+            "size_bytes": 8,
+            "type": "bytes",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Область значения; фактическая длина определяется SIZE",
+            "source": "D2"
+          },
+          {
+            "name": "RWDT",
+            "offset": 15,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Контроль обмена",
+            "source": "D2",
+            "definition_ref": "wdt"
+          }
+        ],
+        "unknown_offsets": [],
+        "complete": true
+      },
+      "ready_for_transmission": false,
+      "notes_ru": [
+        "Формат короткой команды ML-II используется как рабочий аналог; явные поля SGDB имеют приоритет. Пустые позиции схемы не заполняются автоматически."
+      ],
+      "format_sources": [
+        "D1",
+        "D2",
+        "R1"
+      ]
+    },
+    {
+      "code": "0x1B",
+      "name": "PPRM_RD",
+      "supported": true,
+      "stage": 1,
+      "format_status": "unknown",
+      "source_pages": [
+        "6-4"
+      ],
+      "request": null,
+      "response": null,
+      "ready_for_transmission": false,
+      "notes_ru": [
+        "Код и назначение документированы D1 6-4. Предполагается аналогия PRM_RD; формат не установлен."
+      ],
+      "format_hypothesis": {
+        "analogous_to": "0x01",
+        "status": "unknown"
+      }
+    },
+    {
+      "code": "0x05",
+      "name": "ALM_RD",
+      "supported": true,
+      "stage": 1,
+      "format_status": "partial",
+      "source_pages": [
+        "6-4",
+        "6-10",
+        "ML-II 3-24"
+      ],
+      "request": {
+        "size_bytes": 16,
+        "fields": [
+          {
+            "name": "COMMAND",
+            "offset": 0,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Код операции",
+            "source": "D1 6-4/6-5",
+            "fixed_value": 5
+          },
+          {
+            "name": "ALM_RD_MODE",
+            "offset": 4,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "allowed_values": [
+              0,
+              1
+            ],
+            "description_ru": "0 — текущие аварии и предупреждения; 1 — история",
+            "source": "D1"
+          },
+          {
+            "name": "WDT",
+            "offset": 15,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Контроль обмена",
+            "source": "D2",
+            "definition_ref": "wdt"
+          }
+        ],
+        "unknown_offsets": [
+          1,
+          2,
+          3,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14
+        ],
+        "complete": false
+      },
+      "response": {
+        "size_bytes": 16,
+        "fields": [
+          {
+            "name": "COMMAND",
+            "offset": 0,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Код операции",
+            "source": "D1 6-4/6-5",
+            "fixed_value": 5
+          },
+          {
+            "name": "ALARM",
+            "offset": 1,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "source": "D1"
+          },
+          {
+            "name": "STATUS",
+            "offset": 2,
+            "size_bytes": 2,
+            "type": null,
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Слово состояния; порядок байтов и битовая карта не установлены",
+            "source": "D1"
+          },
+          {
+            "name": "ALM_RD_MODE",
+            "offset": 4,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "allowed_values": [
+              0,
+              1
+            ],
+            "description_ru": "0 — текущие аварии и предупреждения; 1 — история",
+            "source": "D1"
+          },
+          {
+            "name": "ALM_DATA",
+            "offset": 5,
+            "size_bytes": 10,
+            "type": null,
+            "byte_order": null,
+            "default": null,
+            "description_ru": "До 10 кодов аварий/предупреждений",
+            "source": "D1"
+          },
+          {
+            "name": "RWDT",
+            "offset": 15,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Контроль обмена",
+            "source": "D2",
+            "definition_ref": "wdt"
+          }
+        ],
+        "unknown_offsets": [],
+        "complete": true
+      },
+      "ready_for_transmission": false,
+      "notes_ru": [
+        "Схема ответа покрывает все 16 байт; значение битов STATUS, алгоритм RWDT и семантика незаполненных элементов ALM_DATA не установлены. История сохраняется в EEPROM.",
+        "Формат короткой команды ML-II используется как рабочий аналог; явные поля SGDB имеют приоритет. Пустые позиции схемы не заполняются автоматически."
+      ],
+      "format_sources": [
+        "D1",
+        "D2",
+        "R1"
+      ]
+    },
+    {
+      "code": "0x30",
+      "name": "SMON",
+      "supported": true,
+      "stage": 1,
+      "format_status": "partial",
+      "source_pages": [
+        "6-5",
+        "6-9",
+        "ML-II 3-23"
+      ],
+      "request": {
+        "size_bytes": 16,
+        "fields": [
+          {
+            "name": "COMMAND",
+            "offset": 0,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Код операции",
+            "source": "D1 6-4/6-5",
+            "fixed_value": 48
+          },
+          {
+            "name": "MONITOR_1_2_TYPE",
+            "offset": 12,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Выбор возвращаемых величин",
+            "definition_ref": "monitor_types",
+            "source": "D1"
+          },
+          {
+            "name": "WDT",
+            "offset": 15,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Контроль обмена",
+            "source": "D2",
+            "definition_ref": "wdt"
+          }
+        ],
+        "unknown_offsets": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          13,
+          14
+        ],
+        "complete": false
+      },
+      "response": {
+        "size_bytes": 16,
+        "fields": [
+          {
+            "name": "COMMAND",
+            "offset": 0,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Код операции",
+            "source": "D1 6-4/6-5",
+            "fixed_value": 48
+          },
+          {
+            "name": "ALARM",
+            "offset": 1,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Код аварии",
+            "source": "D2"
+          },
+          {
+            "name": "STATUS",
+            "offset": 2,
+            "size_bytes": 2,
+            "type": "uint16",
+            "byte_order": "little_endian",
+            "default": null,
+            "description_ru": "",
+            "source": "D2",
+            "definition_ref": "status_bits"
+          },
+          {
+            "name": "MONITOR1",
+            "offset": 4,
+            "size_bytes": 4,
+            "type": "bytes",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Первая величина; интерпретация по коду мониторинга",
+            "source": "D2"
+          },
+          {
+            "name": "MONITOR2",
+            "offset": 8,
+            "size_bytes": 4,
+            "type": "bytes",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Вторая величина; интерпретация по коду мониторинга",
+            "source": "D2"
+          },
+          {
+            "name": "MONITOR_1_2_TYPE",
+            "offset": 12,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Выбор двух величин мониторинга",
+            "source": "D2",
+            "definition_ref": "monitor_types"
+          },
+          {
+            "name": "IO_MON",
+            "offset": 13,
+            "size_bytes": 2,
+            "type": "uint16",
+            "byte_order": "little_endian",
+            "default": null,
+            "description_ru": "Входы и выходы",
+            "source": "D2"
+          },
+          {
+            "name": "RWDT",
+            "offset": 15,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Контроль обмена",
+            "source": "D2",
+            "definition_ref": "wdt"
+          }
+        ],
+        "unknown_offsets": [],
+        "complete": true
+      },
+      "ready_for_transmission": false,
+      "notes_ru": [
+        "Формат короткой команды ML-II используется как рабочий аналог; явные поля SGDB имеют приоритет. Пустые позиции схемы не заполняются автоматически."
+      ],
+      "format_sources": [
+        "D1",
+        "D2",
+        "R1"
+      ]
+    },
+    {
+      "code": "0x23",
+      "name": "SENS_ON",
+      "supported": true,
+      "stage": 1,
+      "format_status": "partial",
+      "source_pages": [
+        "6-5",
+        "6-15",
+        "ML-II 3-15"
+      ],
+      "request": {
+        "size_bytes": 16,
+        "fields": [
+          {
+            "name": "COMMAND",
+            "offset": 0,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Код операции",
+            "source": "D1 6-4/6-5",
+            "fixed_value": 35
+          },
+          {
+            "name": "MONITOR_1_2_TYPE",
+            "offset": 12,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Выбор двух величин мониторинга",
+            "source": "D2",
+            "definition_ref": "monitor_types"
+          },
+          {
+            "name": "WDT",
+            "offset": 15,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Контроль обмена",
+            "source": "D2",
+            "definition_ref": "wdt"
+          }
+        ],
+        "unknown_offsets": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          13,
+          14
+        ],
+        "complete": false
+      },
+      "response": {
+        "size_bytes": 16,
+        "fields": [
+          {
+            "name": "COMMAND",
+            "offset": 0,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Код операции",
+            "source": "D1 6-4/6-5",
+            "fixed_value": 35
+          },
+          {
+            "name": "ALARM",
+            "offset": 1,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Код аварии",
+            "source": "D2"
+          },
+          {
+            "name": "STATUS",
+            "offset": 2,
+            "size_bytes": 2,
+            "type": "uint16",
+            "byte_order": "little_endian",
+            "default": null,
+            "description_ru": "",
+            "source": "D2",
+            "definition_ref": "status_bits"
+          },
+          {
+            "name": "MONITOR1",
+            "offset": 4,
+            "size_bytes": 4,
+            "type": "bytes",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Первая величина; интерпретация по коду мониторинга",
+            "source": "D2"
+          },
+          {
+            "name": "MONITOR2",
+            "offset": 8,
+            "size_bytes": 4,
+            "type": "bytes",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Вторая величина; интерпретация по коду мониторинга",
+            "source": "D2"
+          },
+          {
+            "name": "MONITOR_1_2_TYPE",
+            "offset": 12,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Выбор двух величин мониторинга",
+            "source": "D2",
+            "definition_ref": "monitor_types"
+          },
+          {
+            "name": "IO_MON",
+            "offset": 13,
+            "size_bytes": 2,
+            "type": "uint16",
+            "byte_order": "little_endian",
+            "default": null,
+            "description_ru": "Входы и выходы",
+            "source": "D2"
+          },
+          {
+            "name": "RWDT",
+            "offset": 15,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Контроль обмена",
+            "source": "D2",
+            "definition_ref": "wdt"
+          }
+        ],
+        "unknown_offsets": [],
+        "complete": true
+      },
+      "ready_for_transmission": false,
+      "notes_ru": [
+        "Формат короткой команды ML-II используется как рабочий аналог; явные поля SGDB имеют приоритет. Пустые позиции схемы не заполняются автоматически.",
+        "В R1 есть сокращённое описание ответа; полный формат взят из D2."
+      ],
+      "format_sources": [
+        "D1",
+        "D2",
+        "R1"
+      ]
+    },
+    {
+      "code": "0x24",
+      "name": "SENS_OFF",
+      "supported": true,
+      "stage": 1,
+      "format_status": "partial",
+      "source_pages": [
+        "6-5",
+        "ML-II 3-20"
+      ],
+      "request": {
+        "size_bytes": 16,
+        "fields": [
+          {
+            "name": "COMMAND",
+            "offset": 0,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Код операции",
+            "source": "D1 6-4/6-5",
+            "fixed_value": 36
+          },
+          {
+            "name": "MONITOR_1_2_TYPE",
+            "offset": 12,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Выбор двух величин мониторинга",
+            "source": "D2",
+            "definition_ref": "monitor_types"
+          },
+          {
+            "name": "WDT",
+            "offset": 15,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Контроль обмена",
+            "source": "D2",
+            "definition_ref": "wdt"
+          }
+        ],
+        "unknown_offsets": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          13,
+          14
+        ],
+        "complete": false
+      },
+      "response": {
+        "size_bytes": 16,
+        "fields": [
+          {
+            "name": "COMMAND",
+            "offset": 0,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Код операции",
+            "source": "D1 6-4/6-5",
+            "fixed_value": 36
+          },
+          {
+            "name": "ALARM",
+            "offset": 1,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Код аварии",
+            "source": "D2"
+          },
+          {
+            "name": "STATUS",
+            "offset": 2,
+            "size_bytes": 2,
+            "type": "uint16",
+            "byte_order": "little_endian",
+            "default": null,
+            "description_ru": "",
+            "source": "D2",
+            "definition_ref": "status_bits"
+          },
+          {
+            "name": "MONITOR1",
+            "offset": 4,
+            "size_bytes": 4,
+            "type": "bytes",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Первая величина; интерпретация по коду мониторинга",
+            "source": "D2"
+          },
+          {
+            "name": "MONITOR2",
+            "offset": 8,
+            "size_bytes": 4,
+            "type": "bytes",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Вторая величина; интерпретация по коду мониторинга",
+            "source": "D2"
+          },
+          {
+            "name": "MONITOR_1_2_TYPE",
+            "offset": 12,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Выбор двух величин мониторинга",
+            "source": "D2",
+            "definition_ref": "monitor_types"
+          },
+          {
+            "name": "IO_MON",
+            "offset": 13,
+            "size_bytes": 2,
+            "type": "uint16",
+            "byte_order": "little_endian",
+            "default": null,
+            "description_ru": "Входы и выходы",
+            "source": "D2"
+          },
+          {
+            "name": "RWDT",
+            "offset": 15,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Контроль обмена",
+            "source": "D2",
+            "definition_ref": "wdt"
+          }
+        ],
+        "unknown_offsets": [],
+        "complete": true
+      },
+      "ready_for_transmission": false,
+      "notes_ru": [
+        "Формат короткой команды ML-II используется как рабочий аналог; явные поля SGDB имеют приоритет. Пустые позиции схемы не заполняются автоматически.",
+        "В R1 есть сокращённое описание ответа; полный формат взят из D2."
+      ],
+      "format_sources": [
+        "D1",
+        "D2",
+        "R1"
+      ]
+    },
+    {
+      "code": "0x31",
+      "name": "SV_ON",
+      "supported": true,
+      "stage": 2,
+      "format_status": "partial",
+      "source_pages": [
+        "6-5",
+        "6-9",
+        "6-7",
+        "6-8",
+        "ML-II 3-18"
+      ],
+      "request": {
+        "size_bytes": 16,
+        "fields": [
+          {
+            "name": "COMMAND",
+            "offset": 0,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Код операции",
+            "source": "D1 6-4/6-5",
+            "fixed_value": 49
+          },
+          {
+            "name": "ACC_DEC_FILTER",
+            "offset": 2,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Тип фильтра разгона/торможения",
+            "definition_ref": "acc_dec_filter",
+            "source": "D1"
+          },
+          {
+            "name": "SPEED_LOOP",
+            "offset": 3,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Переключение P/PI регулятора скорости",
+            "definition_ref": "speed_loop",
+            "source": "D1"
+          },
+          {
+            "name": "MONITOR_1_2_TYPE",
+            "offset": 12,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Выбор возвращаемых величин",
+            "definition_ref": "monitor_types",
+            "source": "D1"
+          },
+          {
+            "name": "WDT",
+            "offset": 15,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Контроль обмена",
+            "source": "D2",
+            "definition_ref": "wdt"
+          }
+        ],
+        "unknown_offsets": [
+          1,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          13,
+          14
+        ],
+        "complete": false
+      },
+      "response": {
+        "size_bytes": 16,
+        "fields": [
+          {
+            "name": "COMMAND",
+            "offset": 0,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Код операции",
+            "source": "D1 6-4/6-5",
+            "fixed_value": 49
+          },
+          {
+            "name": "ALARM",
+            "offset": 1,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Код аварии",
+            "source": "D2"
+          },
+          {
+            "name": "STATUS",
+            "offset": 2,
+            "size_bytes": 2,
+            "type": "uint16",
+            "byte_order": "little_endian",
+            "default": null,
+            "description_ru": "",
+            "source": "D2",
+            "definition_ref": "status_bits"
+          },
+          {
+            "name": "MONITOR1",
+            "offset": 4,
+            "size_bytes": 4,
+            "type": "bytes",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Первая величина; интерпретация по коду мониторинга",
+            "source": "D2"
+          },
+          {
+            "name": "MONITOR2",
+            "offset": 8,
+            "size_bytes": 4,
+            "type": "bytes",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Вторая величина; интерпретация по коду мониторинга",
+            "source": "D2"
+          },
+          {
+            "name": "MONITOR_1_2_TYPE",
+            "offset": 12,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Выбор двух величин мониторинга",
+            "source": "D2",
+            "definition_ref": "monitor_types"
+          },
+          {
+            "name": "IO_MON",
+            "offset": 13,
+            "size_bytes": 2,
+            "type": "uint16",
+            "byte_order": "little_endian",
+            "default": null,
+            "description_ru": "Входы и выходы",
+            "source": "D2"
+          },
+          {
+            "name": "RWDT",
+            "offset": 15,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Контроль обмена",
+            "source": "D2",
+            "definition_ref": "wdt"
+          }
+        ],
+        "unknown_offsets": [],
+        "complete": true
+      },
+      "ready_for_transmission": false,
+      "notes_ru": [
+        "Формат короткой команды ML-II используется как рабочий аналог; явные поля SGDB имеют приоритет. Пустые позиции схемы не заполняются автоматически."
+      ],
+      "format_sources": [
+        "D1",
+        "D2",
+        "R1"
+      ]
+    },
+    {
+      "code": "0x32",
+      "name": "SV_OFF",
+      "supported": true,
+      "stage": 2,
+      "format_status": "partial",
+      "source_pages": [
+        "6-5",
+        "6-9",
+        "ML-II 3-21"
+      ],
+      "request": {
+        "size_bytes": 16,
+        "fields": [
+          {
+            "name": "COMMAND",
+            "offset": 0,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Код операции",
+            "source": "D1 6-4/6-5",
+            "fixed_value": 50
+          },
+          {
+            "name": "MONITOR_1_2_TYPE",
+            "offset": 12,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Выбор возвращаемых величин",
+            "definition_ref": "monitor_types",
+            "source": "D1"
+          },
+          {
+            "name": "WDT",
+            "offset": 15,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Контроль обмена",
+            "source": "D2",
+            "definition_ref": "wdt"
+          }
+        ],
+        "unknown_offsets": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          13,
+          14
+        ],
+        "complete": false
+      },
+      "response": {
+        "size_bytes": 16,
+        "fields": [
+          {
+            "name": "COMMAND",
+            "offset": 0,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Код операции",
+            "source": "D1 6-4/6-5",
+            "fixed_value": 50
+          },
+          {
+            "name": "ALARM",
+            "offset": 1,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Код аварии",
+            "source": "D2"
+          },
+          {
+            "name": "STATUS",
+            "offset": 2,
+            "size_bytes": 2,
+            "type": "uint16",
+            "byte_order": "little_endian",
+            "default": null,
+            "description_ru": "",
+            "source": "D2",
+            "definition_ref": "status_bits"
+          },
+          {
+            "name": "MONITOR1",
+            "offset": 4,
+            "size_bytes": 4,
+            "type": "bytes",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Первая величина; интерпретация по коду мониторинга",
+            "source": "D2"
+          },
+          {
+            "name": "MONITOR2",
+            "offset": 8,
+            "size_bytes": 4,
+            "type": "bytes",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Вторая величина; интерпретация по коду мониторинга",
+            "source": "D2"
+          },
+          {
+            "name": "MONITOR_1_2_TYPE",
+            "offset": 12,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Выбор двух величин мониторинга",
+            "source": "D2",
+            "definition_ref": "monitor_types"
+          },
+          {
+            "name": "IO_MON",
+            "offset": 13,
+            "size_bytes": 2,
+            "type": "uint16",
+            "byte_order": "little_endian",
+            "default": null,
+            "description_ru": "Входы и выходы",
+            "source": "D2"
+          },
+          {
+            "name": "RWDT",
+            "offset": 15,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Контроль обмена",
+            "source": "D2",
+            "definition_ref": "wdt"
+          }
+        ],
+        "unknown_offsets": [],
+        "complete": true
+      },
+      "ready_for_transmission": false,
+      "notes_ru": [
+        "Формат короткой команды ML-II используется как рабочий аналог; явные поля SGDB имеют приоритет. Пустые позиции схемы не заполняются автоматически."
+      ],
+      "format_sources": [
+        "D1",
+        "D2",
+        "R1"
+      ]
+    },
+    {
+      "code": "0x25",
+      "name": "HOLD",
+      "supported": true,
+      "stage": 2,
+      "format_status": "partial",
+      "source_pages": [
+        "6-5",
+        "ML-II 4-3"
+      ],
+      "request": {
+        "size_bytes": 16,
+        "fields": [
+          {
+            "name": "COMMAND",
+            "offset": 0,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Код операции",
+            "source": "D1 6-4/6-5",
+            "fixed_value": 37
+          },
+          {
+            "name": "OPTION",
+            "offset": 2,
+            "size_bytes": 2,
+            "type": "bytes",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "",
+            "source": "D2"
+          },
+          {
+            "name": "HOLD_MOD",
+            "offset": 4,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "",
+            "source": "D2"
+          },
+          {
+            "name": "MONITOR_1_2_TYPE",
+            "offset": 12,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Выбор двух величин мониторинга",
+            "source": "D2",
+            "definition_ref": "monitor_types"
+          },
+          {
+            "name": "WDT",
+            "offset": 15,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Контроль обмена",
+            "source": "D2",
+            "definition_ref": "wdt"
+          }
+        ],
+        "unknown_offsets": [
+          1,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          13,
+          14
+        ],
+        "complete": false
+      },
+      "response": {
+        "size_bytes": 16,
+        "fields": [
+          {
+            "name": "COMMAND",
+            "offset": 0,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Код операции",
+            "source": "D1 6-4/6-5",
+            "fixed_value": 37
+          },
+          {
+            "name": "ALARM",
+            "offset": 1,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Код аварии",
+            "source": "D2"
+          },
+          {
+            "name": "STATUS",
+            "offset": 2,
+            "size_bytes": 2,
+            "type": "uint16",
+            "byte_order": "little_endian",
+            "default": null,
+            "description_ru": "",
+            "source": "D2",
+            "definition_ref": "status_bits"
+          },
+          {
+            "name": "MONITOR1",
+            "offset": 4,
+            "size_bytes": 4,
+            "type": "bytes",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Первая величина; интерпретация по коду мониторинга",
+            "source": "D2"
+          },
+          {
+            "name": "MONITOR2",
+            "offset": 8,
+            "size_bytes": 4,
+            "type": "bytes",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Вторая величина; интерпретация по коду мониторинга",
+            "source": "D2"
+          },
+          {
+            "name": "MONITOR_1_2_TYPE",
+            "offset": 12,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Выбор двух величин мониторинга",
+            "source": "D2",
+            "definition_ref": "monitor_types"
+          },
+          {
+            "name": "IO_MON",
+            "offset": 13,
+            "size_bytes": 2,
+            "type": "uint16",
+            "byte_order": "little_endian",
+            "default": null,
+            "description_ru": "Входы и выходы",
+            "source": "D2"
+          },
+          {
+            "name": "RWDT",
+            "offset": 15,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Контроль обмена",
+            "source": "D2",
+            "definition_ref": "wdt"
+          }
+        ],
+        "unknown_offsets": [],
+        "complete": true
+      },
+      "ready_for_transmission": false,
+      "notes_ru": [
+        "Формат короткой команды ML-II используется как рабочий аналог; явные поля SGDB имеют приоритет. Пустые позиции схемы не заполняются автоматически."
+      ],
+      "format_sources": [
+        "D1",
+        "D2"
+      ]
+    },
+    {
+      "code": "0x35",
+      "name": "POSING",
+      "supported": true,
+      "stage": 2,
+      "format_status": "partial",
+      "source_pages": [
+        "6-5",
+        "6-9",
+        "6-7",
+        "6-8",
+        "6-13",
+        "ML-II 4-11"
+      ],
+      "request": {
+        "size_bytes": 16,
+        "fields": [
+          {
+            "name": "COMMAND",
+            "offset": 0,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Код операции",
+            "source": "D1 6-4/6-5",
+            "fixed_value": 53
+          },
+          {
+            "name": "ACC_DEC_FILTER",
+            "offset": 2,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Тип фильтра разгона/торможения",
+            "definition_ref": "acc_dec_filter",
+            "source": "D1"
+          },
+          {
+            "name": "SPEED_LOOP",
+            "offset": 3,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Переключение P/PI регулятора скорости",
+            "definition_ref": "speed_loop",
+            "source": "D1"
+          },
+          {
+            "name": "TPOS",
+            "offset": 4,
+            "size_bytes": 4,
+            "type": "int32",
+            "byte_order": "little_endian",
+            "default": null,
+            "description_ru": "",
+            "source": "D2"
+          },
+          {
+            "name": "TSPD",
+            "offset": 8,
+            "size_bytes": 4,
+            "type": "uint32",
+            "byte_order": "little_endian",
+            "default": null,
+            "description_ru": "",
+            "source": "D2"
+          },
+          {
+            "name": "MONITOR_1_2_TYPE",
+            "offset": 12,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Выбор возвращаемых величин",
+            "definition_ref": "monitor_types",
+            "source": "D1"
+          },
+          {
+            "name": "TLIM",
+            "offset": 13,
+            "size_bytes": 2,
+            "type": "uint16",
+            "byte_order": "little_endian",
+            "default": null,
+            "description_ru": "Поле из схемы ML-II; функциональность SGDB не описана",
+            "source": "D2"
+          },
+          {
+            "name": "WDT",
+            "offset": 15,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Контроль обмена",
+            "source": "D2",
+            "definition_ref": "wdt"
+          }
+        ],
+        "unknown_offsets": [
+          1
+        ],
+        "complete": false
+      },
+      "response": {
+        "size_bytes": 16,
+        "fields": [
+          {
+            "name": "COMMAND",
+            "offset": 0,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Код операции",
+            "source": "D1 6-4/6-5",
+            "fixed_value": 53
+          },
+          {
+            "name": "ALARM",
+            "offset": 1,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Код аварии",
+            "source": "D2"
+          },
+          {
+            "name": "STATUS",
+            "offset": 2,
+            "size_bytes": 2,
+            "type": "uint16",
+            "byte_order": "little_endian",
+            "default": null,
+            "description_ru": "",
+            "source": "D2",
+            "definition_ref": "status_bits"
+          },
+          {
+            "name": "MONITOR1",
+            "offset": 4,
+            "size_bytes": 4,
+            "type": "bytes",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Первая величина; интерпретация по коду мониторинга",
+            "source": "D2"
+          },
+          {
+            "name": "MONITOR2",
+            "offset": 8,
+            "size_bytes": 4,
+            "type": "bytes",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Вторая величина; интерпретация по коду мониторинга",
+            "source": "D2"
+          },
+          {
+            "name": "MONITOR_1_2_TYPE",
+            "offset": 12,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Выбор двух величин мониторинга",
+            "source": "D2",
+            "definition_ref": "monitor_types"
+          },
+          {
+            "name": "IO_MON",
+            "offset": 13,
+            "size_bytes": 2,
+            "type": "uint16",
+            "byte_order": "little_endian",
+            "default": null,
+            "description_ru": "Входы и выходы",
+            "source": "D2"
+          },
+          {
+            "name": "RWDT",
+            "offset": 15,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Контроль обмена",
+            "source": "D2",
+            "definition_ref": "wdt"
+          }
+        ],
+        "unknown_offsets": [],
+        "complete": true
+      },
+      "ready_for_transmission": false,
+      "notes_ru": [
+        "Формат короткой команды ML-II используется как рабочий аналог; явные поля SGDB имеют приоритет. Пустые позиции схемы не заполняются автоматически.",
+        "Назначение полей ограничения/упреждения момента ML-II не установлено для SGDB; оставлено как справочное поле, без значения по умолчанию."
+      ],
+      "format_sources": [
+        "D1",
+        "D2",
+        "R1"
+      ]
+    },
+    {
+      "code": "0x36",
+      "name": "FEED",
+      "supported": true,
+      "stage": 2,
+      "format_status": "partial",
+      "source_pages": [
+        "6-5",
+        "6-9",
+        "6-7",
+        "6-8",
+        "6-13",
+        "ML-II 4-13"
+      ],
+      "request": {
+        "size_bytes": 16,
+        "fields": [
+          {
+            "name": "COMMAND",
+            "offset": 0,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Код операции",
+            "source": "D1 6-4/6-5",
+            "fixed_value": 54
+          },
+          {
+            "name": "ACC_DEC_FILTER",
+            "offset": 2,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Тип фильтра разгона/торможения",
+            "definition_ref": "acc_dec_filter",
+            "source": "D1"
+          },
+          {
+            "name": "SPEED_LOOP",
+            "offset": 3,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Переключение P/PI регулятора скорости",
+            "definition_ref": "speed_loop",
+            "source": "D1"
+          },
+          {
+            "name": "TSPD",
+            "offset": 8,
+            "size_bytes": 4,
+            "type": "int32",
+            "byte_order": "little_endian",
+            "default": null,
+            "description_ru": "",
+            "source": "D2"
+          },
+          {
+            "name": "MONITOR_1_2_TYPE",
+            "offset": 12,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Выбор возвращаемых величин",
+            "definition_ref": "monitor_types",
+            "source": "D1"
+          },
+          {
+            "name": "TLIM",
+            "offset": 13,
+            "size_bytes": 2,
+            "type": "uint16",
+            "byte_order": "little_endian",
+            "default": null,
+            "description_ru": "Поле из схемы ML-II; функциональность SGDB не описана",
+            "source": "D2"
+          },
+          {
+            "name": "WDT",
+            "offset": 15,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Контроль обмена",
+            "source": "D2",
+            "definition_ref": "wdt"
+          }
+        ],
+        "unknown_offsets": [
+          1,
+          4,
+          5,
+          6,
+          7
+        ],
+        "complete": false
+      },
+      "response": {
+        "size_bytes": 16,
+        "fields": [
+          {
+            "name": "COMMAND",
+            "offset": 0,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Код операции",
+            "source": "D1 6-4/6-5",
+            "fixed_value": 54
+          },
+          {
+            "name": "ALARM",
+            "offset": 1,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Код аварии",
+            "source": "D2"
+          },
+          {
+            "name": "STATUS",
+            "offset": 2,
+            "size_bytes": 2,
+            "type": "uint16",
+            "byte_order": "little_endian",
+            "default": null,
+            "description_ru": "",
+            "source": "D2",
+            "definition_ref": "status_bits"
+          },
+          {
+            "name": "MONITOR1",
+            "offset": 4,
+            "size_bytes": 4,
+            "type": "bytes",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Первая величина; интерпретация по коду мониторинга",
+            "source": "D2"
+          },
+          {
+            "name": "MONITOR2",
+            "offset": 8,
+            "size_bytes": 4,
+            "type": "bytes",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Вторая величина; интерпретация по коду мониторинга",
+            "source": "D2"
+          },
+          {
+            "name": "MONITOR_1_2_TYPE",
+            "offset": 12,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Выбор двух величин мониторинга",
+            "source": "D2",
+            "definition_ref": "monitor_types"
+          },
+          {
+            "name": "IO_MON",
+            "offset": 13,
+            "size_bytes": 2,
+            "type": "uint16",
+            "byte_order": "little_endian",
+            "default": null,
+            "description_ru": "Входы и выходы",
+            "source": "D2"
+          },
+          {
+            "name": "RWDT",
+            "offset": 15,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Контроль обмена",
+            "source": "D2",
+            "definition_ref": "wdt"
+          }
+        ],
+        "unknown_offsets": [],
+        "complete": true
+      },
+      "ready_for_transmission": false,
+      "notes_ru": [
+        "Формат короткой команды ML-II используется как рабочий аналог; явные поля SGDB имеют приоритет. Пустые позиции схемы не заполняются автоматически.",
+        "Назначение полей ограничения/упреждения момента ML-II не установлено для SGDB; оставлено как справочное поле, без значения по умолчанию."
+      ],
+      "format_sources": [
+        "D1",
+        "D2"
+      ]
+    },
+    {
+      "code": "0x02",
+      "name": "PRM_WR",
+      "supported": true,
+      "stage": 3,
+      "format_status": "partial",
+      "source_pages": [
+        "6-4",
+        "ML-II 3-12"
+      ],
+      "request": {
+        "size_bytes": 16,
+        "fields": [
+          {
+            "name": "COMMAND",
+            "offset": 0,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Код операции",
+            "source": "D1 6-4/6-5",
+            "fixed_value": 2
+          },
+          {
+            "name": "NO",
+            "offset": 4,
+            "size_bytes": 2,
+            "type": "uint16",
+            "byte_order": "little_endian",
+            "default": null,
+            "description_ru": "Номер параметра",
+            "source": "D2"
+          },
+          {
+            "name": "SIZE",
+            "offset": 6,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Размер значения в байтах",
+            "source": "D2"
+          },
+          {
+            "name": "PARAMETER",
+            "offset": 7,
+            "size_bytes": 8,
+            "type": "bytes",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Область значения; фактическая длина определяется SIZE",
+            "source": "D2"
+          },
+          {
+            "name": "WDT",
+            "offset": 15,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Контроль обмена",
+            "source": "D2",
+            "definition_ref": "wdt"
+          }
+        ],
+        "unknown_offsets": [
+          1,
+          2,
+          3
+        ],
+        "complete": false
+      },
+      "response": {
+        "size_bytes": 16,
+        "fields": [
+          {
+            "name": "COMMAND",
+            "offset": 0,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Код операции",
+            "source": "D1 6-4/6-5",
+            "fixed_value": 2
+          },
+          {
+            "name": "ALARM",
+            "offset": 1,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Код аварии",
+            "source": "D2"
+          },
+          {
+            "name": "STATUS",
+            "offset": 2,
+            "size_bytes": 2,
+            "type": "uint16",
+            "byte_order": "little_endian",
+            "default": null,
+            "description_ru": "",
+            "source": "D2",
+            "definition_ref": "status_bits"
+          },
+          {
+            "name": "NO",
+            "offset": 4,
+            "size_bytes": 2,
+            "type": "uint16",
+            "byte_order": "little_endian",
+            "default": null,
+            "description_ru": "Номер параметра",
+            "source": "D2"
+          },
+          {
+            "name": "SIZE",
+            "offset": 6,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Размер значения в байтах",
+            "source": "D2"
+          },
+          {
+            "name": "PARAMETER",
+            "offset": 7,
+            "size_bytes": 8,
+            "type": "bytes",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Область значения; фактическая длина определяется SIZE",
+            "source": "D2"
+          },
+          {
+            "name": "RWDT",
+            "offset": 15,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Контроль обмена",
+            "source": "D2",
+            "definition_ref": "wdt"
+          }
+        ],
+        "unknown_offsets": [],
+        "complete": true
+      },
+      "ready_for_transmission": false,
+      "notes_ru": [
+        "Формат короткой команды ML-II используется как рабочий аналог; явные поля SGDB имеют приоритет. Пустые позиции схемы не заполняются автоматически."
+      ],
+      "format_sources": [
+        "D1",
+        "D2",
+        "R1"
+      ]
+    },
+    {
+      "code": "0x1C",
+      "name": "PPRM_WR",
+      "supported": true,
+      "stage": 3,
+      "format_status": "partial",
+      "source_pages": [
+        "6-4",
+        "ML-II 3-13"
+      ],
+      "request": {
+        "size_bytes": 16,
+        "fields": [
+          {
+            "name": "COMMAND",
+            "offset": 0,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Код операции",
+            "source": "D1 6-4/6-5",
+            "fixed_value": 28
+          },
+          {
+            "name": "NO",
+            "offset": 4,
+            "size_bytes": 2,
+            "type": "uint16",
+            "byte_order": "little_endian",
+            "default": null,
+            "description_ru": "Номер параметра",
+            "source": "D2"
+          },
+          {
+            "name": "SIZE",
+            "offset": 6,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Размер значения в байтах",
+            "source": "D2"
+          },
+          {
+            "name": "PARAMETER",
+            "offset": 7,
+            "size_bytes": 8,
+            "type": "bytes",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Область значения; фактическая длина определяется SIZE",
+            "source": "D2"
+          },
+          {
+            "name": "WDT",
+            "offset": 15,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Контроль обмена",
+            "source": "D2",
+            "definition_ref": "wdt"
+          }
+        ],
+        "unknown_offsets": [
+          1,
+          2,
+          3
+        ],
+        "complete": false
+      },
+      "response": {
+        "size_bytes": 16,
+        "fields": [
+          {
+            "name": "COMMAND",
+            "offset": 0,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Код операции",
+            "source": "D1 6-4/6-5",
+            "fixed_value": 28
+          },
+          {
+            "name": "ALARM",
+            "offset": 1,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Код аварии",
+            "source": "D2"
+          },
+          {
+            "name": "STATUS",
+            "offset": 2,
+            "size_bytes": 2,
+            "type": "uint16",
+            "byte_order": "little_endian",
+            "default": null,
+            "description_ru": "",
+            "source": "D2",
+            "definition_ref": "status_bits"
+          },
+          {
+            "name": "NO",
+            "offset": 4,
+            "size_bytes": 2,
+            "type": "uint16",
+            "byte_order": "little_endian",
+            "default": null,
+            "description_ru": "Номер параметра",
+            "source": "D2"
+          },
+          {
+            "name": "SIZE",
+            "offset": 6,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Размер значения в байтах",
+            "source": "D2"
+          },
+          {
+            "name": "PARAMETER",
+            "offset": 7,
+            "size_bytes": 8,
+            "type": "bytes",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Область значения; фактическая длина определяется SIZE",
+            "source": "D2"
+          },
+          {
+            "name": "RWDT",
+            "offset": 15,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Контроль обмена",
+            "source": "D2",
+            "definition_ref": "wdt"
+          }
+        ],
+        "unknown_offsets": [],
+        "complete": true
+      },
+      "ready_for_transmission": false,
+      "notes_ru": [
+        "Формат короткой команды ML-II используется как рабочий аналог; явные поля SGDB имеют приоритет. Пустые позиции схемы не заполняются автоматически."
+      ],
+      "format_sources": [
+        "D1",
+        "D2"
+      ]
+    },
+    {
+      "code": "0x04",
+      "name": "CONFIG",
+      "supported": true,
+      "stage": 3,
+      "format_status": "partial",
+      "source_pages": [
+        "6-4",
+        "6-10",
+        "ML-II 3-14"
+      ],
+      "request": {
+        "size_bytes": 16,
+        "fields": [
+          {
+            "name": "COMMAND",
+            "offset": 0,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Код операции",
+            "source": "D1 6-4/6-5",
+            "fixed_value": 4
+          },
+          {
+            "name": "WDT",
+            "offset": 15,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Контроль обмена",
+            "source": "D2",
+            "definition_ref": "wdt"
+          }
+        ],
+        "unknown_offsets": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14
+        ],
+        "complete": false
+      },
+      "response": {
+        "size_bytes": 16,
+        "fields": [
+          {
+            "name": "COMMAND",
+            "offset": 0,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Код операции",
+            "source": "D1 6-4/6-5",
+            "fixed_value": 4
+          },
+          {
+            "name": "ALARM",
+            "offset": 1,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Код аварии",
+            "source": "D2"
+          },
+          {
+            "name": "STATUS",
+            "offset": 2,
+            "size_bytes": 2,
+            "type": "uint16",
+            "byte_order": "little_endian",
+            "default": null,
+            "description_ru": "",
+            "source": "D2",
+            "definition_ref": "status_bits"
+          },
+          {
+            "name": "RWDT",
+            "offset": 15,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Контроль обмена",
+            "source": "D2",
+            "definition_ref": "wdt"
+          }
+        ],
+        "unknown_offsets": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14
+        ],
+        "complete": false
+      },
+      "ready_for_transmission": false,
+      "notes_ru": [
+        "Указаны параметры Cn-0001, Cn-0002, Cn-0011, которые могут быть применены заново этой командой. Схема байтов отсутствует.",
+        "Формат короткой команды ML-II используется как рабочий аналог; явные поля SGDB имеют приоритет. Пустые позиции схемы не заполняются автоматически."
+      ],
+      "format_sources": [
+        "D1",
+        "D2",
+        "R1"
+      ]
+    },
+    {
+      "code": "0x06",
+      "name": "ALM_CLR",
+      "supported": true,
+      "stage": 3,
+      "format_status": "partial",
+      "source_pages": [
+        "6-4",
+        "6-11",
+        "ML-II 3-26"
+      ],
+      "request": {
+        "size_bytes": 16,
+        "fields": [
+          {
+            "name": "COMMAND",
+            "offset": 0,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Код операции",
+            "source": "D1 6-4/6-5",
+            "fixed_value": 6
+          },
+          {
+            "name": "ALM_CLR_MODE",
+            "offset": 4,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "allowed_values": [
+              0,
+              1
+            ],
+            "description_ru": "0 — текущие аварии; 1 — история",
+            "source": "D1"
+          },
+          {
+            "name": "WDT",
+            "offset": 15,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Контроль обмена",
+            "source": "D2",
+            "definition_ref": "wdt"
+          }
+        ],
+        "unknown_offsets": [
+          1,
+          2,
+          3,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14
+        ],
+        "complete": false
+      },
+      "response": {
+        "size_bytes": 16,
+        "fields": [
+          {
+            "name": "COMMAND",
+            "offset": 0,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Код операции",
+            "source": "D1 6-4/6-5",
+            "fixed_value": 6
+          },
+          {
+            "name": "ALARM",
+            "offset": 1,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Код аварии",
+            "source": "D2"
+          },
+          {
+            "name": "STATUS",
+            "offset": 2,
+            "size_bytes": 2,
+            "type": "uint16",
+            "byte_order": "little_endian",
+            "default": null,
+            "description_ru": "",
+            "source": "D2",
+            "definition_ref": "status_bits"
+          },
+          {
+            "name": "ALM_CLR_MODE",
+            "offset": 4,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "",
+            "source": "D1 6-11",
+            "allowed_values": [
+              0,
+              1
+            ]
+          },
+          {
+            "name": "RWDT",
+            "offset": 15,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Контроль обмена",
+            "source": "D2",
+            "definition_ref": "wdt"
+          }
+        ],
+        "unknown_offsets": [
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14
+        ],
+        "complete": false
+      },
+      "ready_for_transmission": false,
+      "notes_ru": [
+        "Сброс истории занимает около 100 мс; не выполнять при движущемся двигателе.",
+        "Формат короткой команды ML-II используется как рабочий аналог; явные поля SGDB имеют приоритет. Пустые позиции схемы не заполняются автоматически.",
+        "SGDB: около 100 мс, D1 6-11."
+      ],
+      "format_sources": [
+        "D1",
+        "D2",
+        "R1"
+      ]
+    },
+    {
+      "code": "0x20",
+      "name": "POS_SET",
+      "supported": true,
+      "stage": 3,
+      "format_status": "partial",
+      "source_pages": [
+        "6-5",
+        "ML-II 3-27"
+      ],
+      "request": {
+        "size_bytes": 16,
+        "fields": [
+          {
+            "name": "COMMAND",
+            "offset": 0,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Код операции",
+            "source": "D1 6-4/6-5",
+            "fixed_value": 32
+          },
+          {
+            "name": "PS_SUBCMD",
+            "offset": 4,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "",
+            "source": "D2"
+          },
+          {
+            "name": "POS_DATA",
+            "offset": 5,
+            "size_bytes": 4,
+            "type": "int32",
+            "byte_order": "little_endian",
+            "default": null,
+            "description_ru": "",
+            "source": "D2"
+          },
+          {
+            "name": "WDT",
+            "offset": 15,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Контроль обмена",
+            "source": "D2",
+            "definition_ref": "wdt"
+          }
+        ],
+        "unknown_offsets": [
+          1,
+          2,
+          3,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14
+        ],
+        "complete": false
+      },
+      "response": {
+        "size_bytes": 16,
+        "fields": [
+          {
+            "name": "COMMAND",
+            "offset": 0,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Код операции",
+            "source": "D1 6-4/6-5",
+            "fixed_value": 32
+          },
+          {
+            "name": "ALARM",
+            "offset": 1,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Код аварии",
+            "source": "D2"
+          },
+          {
+            "name": "STATUS",
+            "offset": 2,
+            "size_bytes": 2,
+            "type": "uint16",
+            "byte_order": "little_endian",
+            "default": null,
+            "description_ru": "",
+            "source": "D2",
+            "definition_ref": "status_bits"
+          },
+          {
+            "name": "PS_SUBCMD",
+            "offset": 4,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "",
+            "source": "D2"
+          },
+          {
+            "name": "POS_DATA",
+            "offset": 5,
+            "size_bytes": 4,
+            "type": "int32",
+            "byte_order": "little_endian",
+            "default": null,
+            "description_ru": "",
+            "source": "D2"
+          },
+          {
+            "name": "RWDT",
+            "offset": 15,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Контроль обмена",
+            "source": "D2",
+            "definition_ref": "wdt"
+          }
+        ],
+        "unknown_offsets": [
+          9,
+          10,
+          11,
+          12,
+          13,
+          14
+        ],
+        "complete": false
+      },
+      "ready_for_transmission": false,
+      "notes_ru": [
+        "Формат короткой команды ML-II используется как рабочий аналог; явные поля SGDB имеют приоритет. Пустые позиции схемы не заполняются автоматически."
+      ],
+      "format_sources": [
+        "D1",
+        "D2",
+        "R1"
+      ]
+    },
+    {
+      "code": "0x21",
+      "name": "BRK_ON",
+      "supported": true,
+      "stage": 3,
+      "format_status": "partial",
+      "source_pages": [
+        "6-5",
+        "ML-II A-2"
+      ],
+      "request": {
+        "size_bytes": 16,
+        "fields": [
+          {
+            "name": "COMMAND",
+            "offset": 0,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Код операции",
+            "source": "D1 6-4/6-5",
+            "fixed_value": 33
+          },
+          {
+            "name": "MONITOR_1_2_TYPE",
+            "offset": 12,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Выбор двух величин мониторинга",
+            "source": "D2",
+            "definition_ref": "monitor_types"
+          },
+          {
+            "name": "WDT",
+            "offset": 15,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Контроль обмена",
+            "source": "D2",
+            "definition_ref": "wdt"
+          }
+        ],
+        "unknown_offsets": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          13,
+          14
+        ],
+        "complete": false
+      },
+      "response": {
+        "size_bytes": 16,
+        "fields": [
+          {
+            "name": "COMMAND",
+            "offset": 0,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Код операции",
+            "source": "D1 6-4/6-5",
+            "fixed_value": 33
+          },
+          {
+            "name": "ALARM",
+            "offset": 1,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Код аварии",
+            "source": "D2"
+          },
+          {
+            "name": "STATUS",
+            "offset": 2,
+            "size_bytes": 2,
+            "type": "uint16",
+            "byte_order": "little_endian",
+            "default": null,
+            "description_ru": "",
+            "source": "D2",
+            "definition_ref": "status_bits"
+          },
+          {
+            "name": "MONITOR1",
+            "offset": 4,
+            "size_bytes": 4,
+            "type": "bytes",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Первая величина; интерпретация по коду мониторинга",
+            "source": "D2"
+          },
+          {
+            "name": "MONITOR2",
+            "offset": 8,
+            "size_bytes": 4,
+            "type": "bytes",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Вторая величина; интерпретация по коду мониторинга",
+            "source": "D2"
+          },
+          {
+            "name": "MONITOR_1_2_TYPE",
+            "offset": 12,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Выбор двух величин мониторинга",
+            "source": "D2",
+            "definition_ref": "monitor_types"
+          },
+          {
+            "name": "IO_MON",
+            "offset": 13,
+            "size_bytes": 2,
+            "type": "uint16",
+            "byte_order": "little_endian",
+            "default": null,
+            "description_ru": "Входы и выходы",
+            "source": "D2"
+          },
+          {
+            "name": "RWDT",
+            "offset": 15,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Контроль обмена",
+            "source": "D2",
+            "definition_ref": "wdt"
+          }
+        ],
+        "unknown_offsets": [],
+        "complete": true
+      },
+      "ready_for_transmission": false,
+      "notes_ru": [
+        "Формат короткой команды ML-II используется как рабочий аналог; явные поля SGDB имеют приоритет. Пустые позиции схемы не заполняются автоматически."
+      ],
+      "format_sources": [
+        "D1",
+        "D2"
+      ]
+    },
+    {
+      "code": "0x22",
+      "name": "BRK_OFF",
+      "supported": true,
+      "stage": 3,
+      "format_status": "partial",
+      "source_pages": [
+        "6-5",
+        "ML-II A-3"
+      ],
+      "request": {
+        "size_bytes": 16,
+        "fields": [
+          {
+            "name": "COMMAND",
+            "offset": 0,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Код операции",
+            "source": "D1 6-4/6-5",
+            "fixed_value": 34
+          },
+          {
+            "name": "MONITOR_1_2_TYPE",
+            "offset": 12,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Выбор двух величин мониторинга",
+            "source": "D2",
+            "definition_ref": "monitor_types"
+          },
+          {
+            "name": "WDT",
+            "offset": 15,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Контроль обмена",
+            "source": "D2",
+            "definition_ref": "wdt"
+          }
+        ],
+        "unknown_offsets": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          13,
+          14
+        ],
+        "complete": false
+      },
+      "response": {
+        "size_bytes": 16,
+        "fields": [
+          {
+            "name": "COMMAND",
+            "offset": 0,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Код операции",
+            "source": "D1 6-4/6-5",
+            "fixed_value": 34
+          },
+          {
+            "name": "ALARM",
+            "offset": 1,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Код аварии",
+            "source": "D2"
+          },
+          {
+            "name": "STATUS",
+            "offset": 2,
+            "size_bytes": 2,
+            "type": "uint16",
+            "byte_order": "little_endian",
+            "default": null,
+            "description_ru": "",
+            "source": "D2",
+            "definition_ref": "status_bits"
+          },
+          {
+            "name": "MONITOR1",
+            "offset": 4,
+            "size_bytes": 4,
+            "type": "bytes",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Первая величина; интерпретация по коду мониторинга",
+            "source": "D2"
+          },
+          {
+            "name": "MONITOR2",
+            "offset": 8,
+            "size_bytes": 4,
+            "type": "bytes",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Вторая величина; интерпретация по коду мониторинга",
+            "source": "D2"
+          },
+          {
+            "name": "MONITOR_1_2_TYPE",
+            "offset": 12,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Выбор двух величин мониторинга",
+            "source": "D2",
+            "definition_ref": "monitor_types"
+          },
+          {
+            "name": "IO_MON",
+            "offset": 13,
+            "size_bytes": 2,
+            "type": "uint16",
+            "byte_order": "little_endian",
+            "default": null,
+            "description_ru": "Входы и выходы",
+            "source": "D2"
+          },
+          {
+            "name": "RWDT",
+            "offset": 15,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Контроль обмена",
+            "source": "D2",
+            "definition_ref": "wdt"
+          }
+        ],
+        "unknown_offsets": [],
+        "complete": true
+      },
+      "ready_for_transmission": false,
+      "notes_ru": [
+        "Формат короткой команды ML-II используется как рабочий аналог; явные поля SGDB имеют приоритет. Пустые позиции схемы не заполняются автоматически."
+      ],
+      "format_sources": [
+        "D1",
+        "D2"
+      ]
+    },
+    {
+      "code": "0x34",
+      "name": "INTERPOLATE",
+      "supported": true,
+      "stage": 3,
+      "format_status": "partial",
+      "source_pages": [
+        "6-5",
+        "6-9",
+        "6-7",
+        "6-8",
+        "6-12",
+        "6-13",
+        "ML-II 4-9"
+      ],
+      "request": {
+        "size_bytes": 16,
+        "fields": [
+          {
+            "name": "COMMAND",
+            "offset": 0,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Код операции",
+            "source": "D1 6-4/6-5",
+            "fixed_value": 52
+          },
+          {
+            "name": "ACC_DEC_FILTER",
+            "offset": 2,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Тип фильтра разгона/торможения",
+            "definition_ref": "acc_dec_filter",
+            "source": "D1"
+          },
+          {
+            "name": "SPEED_LOOP",
+            "offset": 3,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Переключение P/PI регулятора скорости",
+            "definition_ref": "speed_loop",
+            "source": "D1"
+          },
+          {
+            "name": "INTERPOLATION_POSITION",
+            "offset": 4,
+            "size_bytes": 4,
+            "type": null,
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Позиция интерполяции",
+            "source": "D1"
+          },
+          {
+            "name": "SPEED_FEED_FORWARD",
+            "offset": 8,
+            "size_bytes": 4,
+            "type": null,
+            "byte_order": null,
+            "default": null,
+            "description_ru": "SGDB не поддерживает VFF; поле нулевое",
+            "fixed_bytes": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "source": "D1 6-12",
+            "fixed_value": 0
+          },
+          {
+            "name": "MONITOR_1_2_TYPE",
+            "offset": 12,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Выбор возвращаемых величин",
+            "definition_ref": "monitor_types",
+            "source": "D1"
+          },
+          {
+            "name": "TFF_TLIM",
+            "offset": 13,
+            "size_bytes": 2,
+            "type": "bytes",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Поле из схемы ML-II; функциональность SGDB не описана",
+            "source": "D2"
+          },
+          {
+            "name": "WDT",
+            "offset": 15,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Контроль обмена",
+            "source": "D2",
+            "definition_ref": "wdt"
+          }
+        ],
+        "unknown_offsets": [
+          1
+        ],
+        "complete": false
+      },
+      "response": {
+        "size_bytes": 16,
+        "fields": [
+          {
+            "name": "COMMAND",
+            "offset": 0,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Код операции",
+            "source": "D1 6-4/6-5",
+            "fixed_value": 52
+          },
+          {
+            "name": "ALARM",
+            "offset": 1,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Код аварии",
+            "source": "D2"
+          },
+          {
+            "name": "STATUS",
+            "offset": 2,
+            "size_bytes": 2,
+            "type": "uint16",
+            "byte_order": "little_endian",
+            "default": null,
+            "description_ru": "",
+            "source": "D2",
+            "definition_ref": "status_bits"
+          },
+          {
+            "name": "MONITOR1",
+            "offset": 4,
+            "size_bytes": 4,
+            "type": "bytes",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Первая величина; интерпретация по коду мониторинга",
+            "source": "D2"
+          },
+          {
+            "name": "MONITOR2",
+            "offset": 8,
+            "size_bytes": 4,
+            "type": "bytes",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Вторая величина; интерпретация по коду мониторинга",
+            "source": "D2"
+          },
+          {
+            "name": "MONITOR_1_2_TYPE",
+            "offset": 12,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Выбор двух величин мониторинга",
+            "source": "D2",
+            "definition_ref": "monitor_types"
+          },
+          {
+            "name": "IO_MON",
+            "offset": 13,
+            "size_bytes": 2,
+            "type": "uint16",
+            "byte_order": "little_endian",
+            "default": null,
+            "description_ru": "Входы и выходы",
+            "source": "D2"
+          },
+          {
+            "name": "RWDT",
+            "offset": 15,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Контроль обмена",
+            "source": "D2",
+            "definition_ref": "wdt"
+          }
+        ],
+        "unknown_offsets": [],
+        "complete": true
+      },
+      "ready_for_transmission": false,
+      "notes_ru": [
+        "Формат короткой команды ML-II используется как рабочий аналог; явные поля SGDB имеют приоритет. Пустые позиции схемы не заполняются автоматически.",
+        "Назначение полей ограничения/упреждения момента ML-II не установлено для SGDB; оставлено как справочное поле, без значения по умолчанию."
+      ],
+      "format_sources": [
+        "D1",
+        "D2",
+        "R1"
+      ]
+    },
+    {
+      "code": "0x38",
+      "name": "LATCH",
+      "supported": true,
+      "stage": 3,
+      "format_status": "complete",
+      "source_pages": [
+        "6-5",
+        "6-9",
+        "6-7",
+        "6-8",
+        "6-12",
+        "ML-II 4-15"
+      ],
+      "request": {
+        "size_bytes": 16,
+        "fields": [
+          {
+            "name": "COMMAND",
+            "offset": 0,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Код операции",
+            "source": "D1 6-4/6-5",
+            "fixed_value": 56
+          },
+          {
+            "name": "LATCH_SIGNAL_SELECT",
+            "offset": 1,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Выбор сигнала фиксации позиции; коды неизвестны",
+            "source": "D1"
+          },
+          {
+            "name": "ACC_DEC_FILTER",
+            "offset": 2,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Тип фильтра разгона/торможения",
+            "definition_ref": "acc_dec_filter",
+            "source": "D1"
+          },
+          {
+            "name": "SPEED_LOOP",
+            "offset": 3,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Переключение P/PI регулятора скорости",
+            "definition_ref": "speed_loop",
+            "source": "D1"
+          },
+          {
+            "name": "INTERPOLATION_POSITION",
+            "offset": 4,
+            "size_bytes": 4,
+            "type": null,
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Позиция интерполяции",
+            "source": "D1"
+          },
+          {
+            "name": "SPEED_FEED_FORWARD",
+            "offset": 8,
+            "size_bytes": 4,
+            "type": null,
+            "byte_order": null,
+            "default": null,
+            "description_ru": "SGDB не поддерживает VFF; поле нулевое",
+            "fixed_bytes": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "source": "D1 6-12",
+            "fixed_value": 0
+          },
+          {
+            "name": "MONITOR_1_2_TYPE",
+            "offset": 12,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Выбор возвращаемых величин",
+            "definition_ref": "monitor_types",
+            "source": "D1"
+          },
+          {
+            "name": "TFF_TLIM",
+            "offset": 13,
+            "size_bytes": 2,
+            "type": "bytes",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Поле из схемы ML-II; функциональность SGDB не описана",
+            "source": "D2"
+          },
+          {
+            "name": "WDT",
+            "offset": 15,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Контроль обмена",
+            "source": "D2",
+            "definition_ref": "wdt"
+          }
+        ],
+        "unknown_offsets": [],
+        "complete": true
+      },
+      "response": {
+        "size_bytes": 16,
+        "fields": [
+          {
+            "name": "COMMAND",
+            "offset": 0,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Код операции",
+            "source": "D1 6-4/6-5",
+            "fixed_value": 56
+          },
+          {
+            "name": "ALARM",
+            "offset": 1,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Код аварии",
+            "source": "D2"
+          },
+          {
+            "name": "STATUS",
+            "offset": 2,
+            "size_bytes": 2,
+            "type": "uint16",
+            "byte_order": "little_endian",
+            "default": null,
+            "description_ru": "",
+            "source": "D2",
+            "definition_ref": "status_bits"
+          },
+          {
+            "name": "MONITOR1",
+            "offset": 4,
+            "size_bytes": 4,
+            "type": "bytes",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Первая величина; интерпретация по коду мониторинга",
+            "source": "D2"
+          },
+          {
+            "name": "MONITOR2",
+            "offset": 8,
+            "size_bytes": 4,
+            "type": "bytes",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Вторая величина; интерпретация по коду мониторинга",
+            "source": "D2"
+          },
+          {
+            "name": "MONITOR_1_2_TYPE",
+            "offset": 12,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Выбор двух величин мониторинга",
+            "source": "D2",
+            "definition_ref": "monitor_types"
+          },
+          {
+            "name": "IO_MON",
+            "offset": 13,
+            "size_bytes": 2,
+            "type": "uint16",
+            "byte_order": "little_endian",
+            "default": null,
+            "description_ru": "Входы и выходы",
+            "source": "D2"
+          },
+          {
+            "name": "RWDT",
+            "offset": 15,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Контроль обмена",
+            "source": "D2",
+            "definition_ref": "wdt"
+          }
+        ],
+        "unknown_offsets": [],
+        "complete": true
+      },
+      "ready_for_transmission": false,
+      "notes_ru": [
+        "Формат короткой команды ML-II используется как рабочий аналог; явные поля SGDB имеют приоритет. Пустые позиции схемы не заполняются автоматически.",
+        "Назначение полей ограничения/упреждения момента ML-II не установлено для SGDB; оставлено как справочное поле, без значения по умолчанию."
+      ],
+      "format_sources": [
+        "D1",
+        "D2"
+      ]
+    },
+    {
+      "code": "0x39",
+      "name": "EX_POSING",
+      "supported": true,
+      "stage": 3,
+      "format_status": "complete",
+      "source_pages": [
+        "6-5",
+        "6-9",
+        "6-7",
+        "6-8",
+        "ML-II 4-17"
+      ],
+      "request": {
+        "size_bytes": 16,
+        "fields": [
+          {
+            "name": "COMMAND",
+            "offset": 0,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Код операции",
+            "source": "D1 6-4/6-5",
+            "fixed_value": 57
+          },
+          {
+            "name": "LATCH_SIGNAL_SELECT",
+            "offset": 1,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "",
+            "source": "D2"
+          },
+          {
+            "name": "ACC_DEC_FILTER",
+            "offset": 2,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Тип фильтра разгона/торможения",
+            "definition_ref": "acc_dec_filter",
+            "source": "D1"
+          },
+          {
+            "name": "SPEED_LOOP",
+            "offset": 3,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Переключение P/PI регулятора скорости",
+            "definition_ref": "speed_loop",
+            "source": "D1"
+          },
+          {
+            "name": "TPOS",
+            "offset": 4,
+            "size_bytes": 4,
+            "type": "int32",
+            "byte_order": "little_endian",
+            "default": null,
+            "description_ru": "",
+            "source": "D2"
+          },
+          {
+            "name": "TSPD",
+            "offset": 8,
+            "size_bytes": 4,
+            "type": "uint32",
+            "byte_order": "little_endian",
+            "default": null,
+            "description_ru": "",
+            "source": "D2"
+          },
+          {
+            "name": "MONITOR_1_2_TYPE",
+            "offset": 12,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Выбор возвращаемых величин",
+            "definition_ref": "monitor_types",
+            "source": "D1"
+          },
+          {
+            "name": "TLIM",
+            "offset": 13,
+            "size_bytes": 2,
+            "type": "uint16",
+            "byte_order": "little_endian",
+            "default": null,
+            "description_ru": "Поле из схемы ML-II; функциональность SGDB не описана",
+            "source": "D2"
+          },
+          {
+            "name": "WDT",
+            "offset": 15,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Контроль обмена",
+            "source": "D2",
+            "definition_ref": "wdt"
+          }
+        ],
+        "unknown_offsets": [],
+        "complete": true
+      },
+      "response": {
+        "size_bytes": 16,
+        "fields": [
+          {
+            "name": "COMMAND",
+            "offset": 0,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Код операции",
+            "source": "D1 6-4/6-5",
+            "fixed_value": 57
+          },
+          {
+            "name": "ALARM",
+            "offset": 1,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Код аварии",
+            "source": "D2"
+          },
+          {
+            "name": "STATUS",
+            "offset": 2,
+            "size_bytes": 2,
+            "type": "uint16",
+            "byte_order": "little_endian",
+            "default": null,
+            "description_ru": "",
+            "source": "D2",
+            "definition_ref": "status_bits"
+          },
+          {
+            "name": "MONITOR1",
+            "offset": 4,
+            "size_bytes": 4,
+            "type": "bytes",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Первая величина; интерпретация по коду мониторинга",
+            "source": "D2"
+          },
+          {
+            "name": "MONITOR2",
+            "offset": 8,
+            "size_bytes": 4,
+            "type": "bytes",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Вторая величина; интерпретация по коду мониторинга",
+            "source": "D2"
+          },
+          {
+            "name": "MONITOR_1_2_TYPE",
+            "offset": 12,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Выбор двух величин мониторинга",
+            "source": "D2",
+            "definition_ref": "monitor_types"
+          },
+          {
+            "name": "IO_MON",
+            "offset": 13,
+            "size_bytes": 2,
+            "type": "uint16",
+            "byte_order": "little_endian",
+            "default": null,
+            "description_ru": "Входы и выходы",
+            "source": "D2"
+          },
+          {
+            "name": "RWDT",
+            "offset": 15,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Контроль обмена",
+            "source": "D2",
+            "definition_ref": "wdt"
+          }
+        ],
+        "unknown_offsets": [],
+        "complete": true
+      },
+      "ready_for_transmission": false,
+      "notes_ru": [
+        "Формат короткой команды ML-II используется как рабочий аналог; явные поля SGDB имеют приоритет. Пустые позиции схемы не заполняются автоматически.",
+        "Назначение полей ограничения/упреждения момента ML-II не установлено для SGDB; оставлено как справочное поле, без значения по умолчанию."
+      ],
+      "format_sources": [
+        "D1",
+        "D2"
+      ]
+    },
+    {
+      "code": "0x3A",
+      "name": "ZRET",
+      "supported": true,
+      "stage": 3,
+      "format_status": "partial",
+      "source_pages": [
+        "6-5",
+        "6-9",
+        "6-7",
+        "6-8",
+        "ML-II 4-19"
+      ],
+      "request": {
+        "size_bytes": 16,
+        "fields": [
+          {
+            "name": "COMMAND",
+            "offset": 0,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Код операции",
+            "source": "D1 6-4/6-5",
+            "fixed_value": 58
+          },
+          {
+            "name": "LATCH_SIGNAL_SELECT",
+            "offset": 1,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "",
+            "source": "D2"
+          },
+          {
+            "name": "ACC_DEC_FILTER",
+            "offset": 2,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Тип фильтра разгона/торможения",
+            "definition_ref": "acc_dec_filter",
+            "source": "D1"
+          },
+          {
+            "name": "SPEED_LOOP",
+            "offset": 3,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Переключение P/PI регулятора скорости",
+            "definition_ref": "speed_loop",
+            "source": "D1"
+          },
+          {
+            "name": "TSPD",
+            "offset": 8,
+            "size_bytes": 4,
+            "type": "uint32",
+            "byte_order": "little_endian",
+            "default": null,
+            "description_ru": "",
+            "source": "D2"
+          },
+          {
+            "name": "MONITOR_1_2_TYPE",
+            "offset": 12,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Выбор возвращаемых величин",
+            "definition_ref": "monitor_types",
+            "source": "D1"
+          },
+          {
+            "name": "TLIM",
+            "offset": 13,
+            "size_bytes": 2,
+            "type": "uint16",
+            "byte_order": "little_endian",
+            "default": null,
+            "description_ru": "Поле из схемы ML-II; функциональность SGDB не описана",
+            "source": "D2"
+          },
+          {
+            "name": "WDT",
+            "offset": 15,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Контроль обмена",
+            "source": "D2",
+            "definition_ref": "wdt"
+          }
+        ],
+        "unknown_offsets": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "complete": false
+      },
+      "response": {
+        "size_bytes": 16,
+        "fields": [
+          {
+            "name": "COMMAND",
+            "offset": 0,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Код операции",
+            "source": "D1 6-4/6-5",
+            "fixed_value": 58
+          },
+          {
+            "name": "ALARM",
+            "offset": 1,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Код аварии",
+            "source": "D2"
+          },
+          {
+            "name": "STATUS",
+            "offset": 2,
+            "size_bytes": 2,
+            "type": "uint16",
+            "byte_order": "little_endian",
+            "default": null,
+            "description_ru": "",
+            "source": "D2",
+            "definition_ref": "status_bits"
+          },
+          {
+            "name": "MONITOR1",
+            "offset": 4,
+            "size_bytes": 4,
+            "type": "bytes",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Первая величина; интерпретация по коду мониторинга",
+            "source": "D2"
+          },
+          {
+            "name": "MONITOR2",
+            "offset": 8,
+            "size_bytes": 4,
+            "type": "bytes",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Вторая величина; интерпретация по коду мониторинга",
+            "source": "D2"
+          },
+          {
+            "name": "MONITOR_1_2_TYPE",
+            "offset": 12,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Выбор двух величин мониторинга",
+            "source": "D2",
+            "definition_ref": "monitor_types"
+          },
+          {
+            "name": "IO_MON",
+            "offset": 13,
+            "size_bytes": 2,
+            "type": "uint16",
+            "byte_order": "little_endian",
+            "default": null,
+            "description_ru": "Входы и выходы",
+            "source": "D2"
+          },
+          {
+            "name": "RWDT",
+            "offset": 15,
+            "size_bytes": 1,
+            "type": "uint8",
+            "byte_order": null,
+            "default": null,
+            "description_ru": "Контроль обмена",
+            "source": "D2",
+            "definition_ref": "wdt"
+          }
+        ],
+        "unknown_offsets": [],
+        "complete": true
+      },
+      "ready_for_transmission": false,
+      "notes_ru": [
+        "Формат короткой команды ML-II используется как рабочий аналог; явные поля SGDB имеют приоритет. Пустые позиции схемы не заполняются автоматически.",
+        "Назначение полей ограничения/упреждения момента ML-II не установлено для SGDB; оставлено как справочное поле, без значения по умолчанию."
+      ],
+      "format_sources": [
+        "D1",
+        "D2"
+      ]
+    },
+    {
+      "code": "0x3E",
+      "name": "ADJ",
+      "supported": false,
+      "stage": null,
+      "format_status": "unsupported",
+      "source_pages": [
+        "6-5",
+        "6-14"
+      ],
+      "request": null,
+      "response": null,
+      "ready_for_transmission": false,
+      "notes_ru": [
+        "Не поддерживается SGDB; формат намеренно отсутствует."
+      ]
+    },
+    {
+      "code": "0x3F",
+      "name": "SVCTRL",
+      "supported": false,
+      "stage": null,
+      "format_status": "unsupported",
+      "source_pages": [
+        "6-5",
+        "6-14"
+      ],
+      "request": null,
+      "response": null,
+      "ready_for_transmission": false,
+      "notes_ru": [
+        "Не поддерживается SGDB; формат намеренно отсутствует."
+      ]
+    }
+  ],
+  "sources": {
+    "D1": {
+      "document": "SIE-S800-26.4C",
+      "sections": [
+        "6.3",
+        "6.4",
+        "6.5"
+      ],
+      "url": "https://www.yaskawa.com/delegate/getAttachment?cmd=documents&documentId=SIE-S800-26.4&documentName=sie-s800-26_4c_3_0.pdf",
+      "missing_references": [
+        "SIE-S800-26.1",
+        "SIE-S800-26.2"
+      ]
+    },
+    "D2": {
+      "document": "SIEP S800000 54B",
+      "description_ru": "Sigma-V, короткий основной блок 16 байт; принимается по решению проекта с приоритетом SGDB."
+    },
+    "R1": {
+      "document": "MechatrolinkParser",
+      "commit": "7664afe",
+      "file": "MechatrolinkCommandDatabase.cs"
+    }
+  }
+}

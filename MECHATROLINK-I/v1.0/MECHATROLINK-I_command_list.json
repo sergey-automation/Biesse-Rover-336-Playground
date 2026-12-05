@@ -1,0 +1,375 @@
+{
+  "schema_version": "1.0",
+  "protocol": "MECHATROLINK-I",
+  "device_family": "Yaskawa Sigma-I SGDB-...N",
+  "source": {
+    "document": "SIE-S800-26.4C",
+    "section": "6.3",
+    "tables": [
+      "6.1",
+      "6.2"
+    ],
+    "pages": [
+      "6-4",
+      "6-5"
+    ],
+    "url": "https://www.yaskawa.com/delegate/getAttachment?cmd=documents&documentId=SIE-S800-26.4&documentName=sie-s800-26_4c_3_0.pdf"
+  },
+  "notes_ru": [
+    "Каталог команд, не готовые кадры передачи. Форматы полей и параметры команд не определены в этом файле.",
+    "Этапы — классификация проекта, не производителя.",
+    "Все команды изначально disabled (enabled=false); разрешение в интерфейсе не заменяет аппаратные блокировки.",
+    "SENS_ON и SENS_OFF меняют состояние датчика; относятся к отдельной категории, не к чтению.",
+    "Команды на наших приводах экспериментально не проверены."
+  ],
+  "stages": [
+    {
+      "id": 1,
+      "name_ru": "Связь и диагностика без движения",
+      "axes": [
+        "X",
+        "Y",
+        "Z",
+        "C"
+      ]
+    },
+    {
+      "id": 2,
+      "name_ru": "Испытания одной оси",
+      "axes": [
+        "Z"
+      ]
+    },
+    {
+      "id": 3,
+      "name_ru": "Остальные команды",
+      "axes": [
+        "X",
+        "Y",
+        "Z",
+        "C"
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "code": "0x00",
+      "name": "NOP",
+      "description_ru": "Пустая операция",
+      "stage": 1,
+      "category": "communication",
+      "supported": true,
+      "enabled": false,
+      "processing_class": "N",
+      "synchronization_class": "A"
+    },
+    {
+      "code": "0x0E",
+      "name": "CONNECT",
+      "description_ru": "Установление соединения",
+      "stage": 1,
+      "category": "communication",
+      "supported": true,
+      "enabled": false,
+      "processing_class": "N",
+      "synchronization_class": "A"
+    },
+    {
+      "code": "0x0D",
+      "name": "SYNC_SET",
+      "description_ru": "Начало синхронного обмена",
+      "stage": 1,
+      "category": "communication",
+      "supported": true,
+      "enabled": false,
+      "processing_class": "N",
+      "synchronization_class": "A"
+    },
+    {
+      "code": "0x0F",
+      "name": "DISCONNECT",
+      "description_ru": "Разрыв соединения",
+      "stage": 1,
+      "category": "communication",
+      "supported": true,
+      "enabled": false,
+      "processing_class": "N",
+      "synchronization_class": "A"
+    },
+    {
+      "code": "0x03",
+      "name": "ID_RD",
+      "description_ru": "Чтение идентификатора",
+      "stage": 1,
+      "category": "read",
+      "supported": true,
+      "enabled": false,
+      "processing_class": "D",
+      "synchronization_class": "A"
+    },
+    {
+      "code": "0x01",
+      "name": "PRM_RD",
+      "description_ru": "Чтение параметра",
+      "stage": 1,
+      "category": "read",
+      "supported": true,
+      "enabled": false,
+      "processing_class": "D",
+      "synchronization_class": "A"
+    },
+    {
+      "code": "0x1B",
+      "name": "PPRM_RD",
+      "description_ru": "Чтение пользовательских параметров EEPROM",
+      "stage": 1,
+      "category": "read",
+      "supported": true,
+      "enabled": false,
+      "processing_class": "D",
+      "synchronization_class": "A"
+    },
+    {
+      "code": "0x05",
+      "name": "ALM_RD",
+      "description_ru": "Чтение аварий и предупреждений",
+      "stage": 1,
+      "category": "read",
+      "supported": true,
+      "enabled": false,
+      "processing_class": "D",
+      "synchronization_class": "A"
+    },
+    {
+      "code": "0x30",
+      "name": "SMON",
+      "description_ru": "Мониторинг состояния",
+      "stage": 1,
+      "category": "read",
+      "supported": true,
+      "enabled": false,
+      "processing_class": "D",
+      "synchronization_class": "A"
+    },
+    {
+      "code": "0x23",
+      "name": "SENS_ON",
+      "description_ru": "Включение датчика",
+      "stage": 1,
+      "category": "sensor_control",
+      "supported": true,
+      "enabled": false,
+      "processing_class": "C",
+      "synchronization_class": "A"
+    },
+    {
+      "code": "0x24",
+      "name": "SENS_OFF",
+      "description_ru": "Выключение датчика",
+      "stage": 1,
+      "category": "sensor_control",
+      "supported": true,
+      "enabled": false,
+      "processing_class": "C",
+      "synchronization_class": "A"
+    },
+    {
+      "code": "0x31",
+      "name": "SV_ON",
+      "description_ru": "Включение сервопривода",
+      "stage": 2,
+      "category": "servo_control",
+      "supported": true,
+      "enabled": false,
+      "processing_class": "C",
+      "synchronization_class": "A"
+    },
+    {
+      "code": "0x32",
+      "name": "SV_OFF",
+      "description_ru": "Выключение сервопривода",
+      "stage": 2,
+      "category": "servo_control",
+      "supported": true,
+      "enabled": false,
+      "processing_class": "C",
+      "synchronization_class": "A"
+    },
+    {
+      "code": "0x25",
+      "name": "HOLD",
+      "description_ru": "Остановка движения",
+      "stage": 2,
+      "category": "stop",
+      "supported": true,
+      "enabled": false,
+      "processing_class": "M",
+      "synchronization_class": "A"
+    },
+    {
+      "code": "0x35",
+      "name": "POSING",
+      "description_ru": "Позиционирование",
+      "stage": 2,
+      "category": "motion",
+      "supported": true,
+      "enabled": false,
+      "processing_class": "M",
+      "synchronization_class": "A"
+    },
+    {
+      "code": "0x36",
+      "name": "FEED",
+      "description_ru": "Ручная подача",
+      "stage": 2,
+      "category": "motion",
+      "supported": true,
+      "enabled": false,
+      "processing_class": "M",
+      "synchronization_class": "A"
+    },
+    {
+      "code": "0x02",
+      "name": "PRM_WR",
+      "description_ru": "Запись параметра",
+      "stage": 3,
+      "category": "configuration",
+      "supported": true,
+      "enabled": false,
+      "processing_class": "D",
+      "synchronization_class": "A"
+    },
+    {
+      "code": "0x1C",
+      "name": "PPRM_WR",
+      "description_ru": "Запись пользовательских параметров EEPROM",
+      "stage": 3,
+      "category": "configuration",
+      "supported": true,
+      "enabled": false,
+      "processing_class": "D",
+      "synchronization_class": "A"
+    },
+    {
+      "code": "0x04",
+      "name": "CONFIG",
+      "description_ru": "Конфигурирование устройства",
+      "stage": 3,
+      "category": "configuration",
+      "supported": true,
+      "enabled": false,
+      "processing_class": "C",
+      "synchronization_class": "A"
+    },
+    {
+      "code": "0x06",
+      "name": "ALM_CLR",
+      "description_ru": "Сброс аварии или предупреждения",
+      "stage": 3,
+      "category": "servo_control",
+      "supported": true,
+      "enabled": false,
+      "processing_class": "C",
+      "synchronization_class": "A"
+    },
+    {
+      "code": "0x20",
+      "name": "POS_SET",
+      "description_ru": "Установка координат",
+      "stage": 3,
+      "category": "configuration",
+      "supported": true,
+      "enabled": false,
+      "processing_class": "D",
+      "synchronization_class": "A"
+    },
+    {
+      "code": "0x21",
+      "name": "BRK_ON",
+      "description_ru": "Включение тормоза",
+      "stage": 3,
+      "category": "brake_control",
+      "supported": true,
+      "enabled": false,
+      "processing_class": "C",
+      "synchronization_class": "A"
+    },
+    {
+      "code": "0x22",
+      "name": "BRK_OFF",
+      "description_ru": "Отпускание тормоза",
+      "stage": 3,
+      "category": "brake_control",
+      "supported": true,
+      "enabled": false,
+      "processing_class": "C",
+      "synchronization_class": "A"
+    },
+    {
+      "code": "0x34",
+      "name": "INTERPOLATE",
+      "description_ru": "Интерполяционное перемещение",
+      "stage": 3,
+      "category": "motion",
+      "supported": true,
+      "enabled": false,
+      "processing_class": "M",
+      "synchronization_class": "S"
+    },
+    {
+      "code": "0x38",
+      "name": "LATCH",
+      "description_ru": "Интерполяционное перемещение с фиксацией позиции",
+      "stage": 3,
+      "category": "motion",
+      "supported": true,
+      "enabled": false,
+      "processing_class": "M",
+      "synchronization_class": "S"
+    },
+    {
+      "code": "0x39",
+      "name": "EX_POSING",
+      "description_ru": "Позиционирование по внешнему сигналу",
+      "stage": 3,
+      "category": "motion",
+      "supported": true,
+      "enabled": false,
+      "processing_class": "M",
+      "synchronization_class": "A"
+    },
+    {
+      "code": "0x3A",
+      "name": "ZRET",
+      "description_ru": "Возврат в исходную точку",
+      "stage": 3,
+      "category": "motion",
+      "supported": true,
+      "enabled": false,
+      "processing_class": "M",
+      "synchronization_class": "A"
+    },
+    {
+      "code": "0x3E",
+      "name": "ADJ",
+      "description_ru": "Настройка",
+      "stage": null,
+      "category": "unsupported",
+      "supported": false,
+      "enabled": false,
+      "processing_class": "X",
+      "synchronization_class": "A"
+    },
+    {
+      "code": "0x3F",
+      "name": "SVCTRL",
+      "description_ru": "Универсальное управление сервоприводом",
+      "stage": null,
+      "category": "unsupported",
+      "supported": false,
+      "enabled": false,
+      "processing_class": "X",
+      "synchronization_class": "A(S)"
+    }
+  ]
+}
