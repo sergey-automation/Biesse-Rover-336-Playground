@@ -43,3 +43,13 @@ Proprietary SIR88 protocol reverse-engineered.
 https://github.com/user-attachments/assets/33c710a2-42e3-4f62-ba7d-ce1c4f124e2a
 
 [▶ Watch on TikTok](https://vt.tiktok.com/ZSsH58crL/)
+
+## December 5, 2026 — MECHATROLINK-I: The Next Challenge
+
+Starting a new adventure — developing our own MECHATROLINK-I controller for the original Yaskawa SGDB servo drives.
+
+The first steps: protocol research, command definitions, firmware planning, and a diagnostic GUI prototype.
+
+Just the beginning.
+
+![MECHATROLINK-I Diagnostic Panel v1.0](MECHATROLINK-I/v1.0/MECHATROLINK_V1.0.png)
