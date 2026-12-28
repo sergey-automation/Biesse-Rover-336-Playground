@@ -1,0 +1,7 @@
+﻿selector;quality;monitor1;unit1;raw1;signed_le1;unsigned_le1;monitor2;unit2;raw2;signed_le2;unsigned_le2;io_raw;io_hex;alarm;status;comrdy;time_utc;run_id;pico_us;tx;rx
+80;missing;POS;;;;;FSPD;;;;;;;;;;;;;;
+21;missing;MPOS;;;;;PERR;;;;;;;;;;;;;;
+43;missing;APOS;;;;;LPOS;;;;;;;;;;;;;;
+65;missing;IPOS;;;;;TPOS;;;;;;;;;;;;;;
+A9;missing;CSPD;;;;;TSPD;;;;;;;;;;;;;;
+0B;missing;TRQ;;;;;POS;;;;;;;;;;;;;;

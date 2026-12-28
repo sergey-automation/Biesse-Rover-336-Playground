@@ -1,0 +1,631 @@
+{
+  "schema": 1,
+  "probe_version": "11.0",
+  "created_utc": "2026-12-28T12:32:05.028+00:00",
+  "port": "COM6",
+  "addresses": [
+    "41",
+    "42",
+    "43",
+    "44"
+  ],
+  "skip_eeprom": false,
+  "firmware": "v1.7",
+  "config": "async 2 ms rise current ver 10 com 00 syn",
+  "tasks_per_station": 102,
+  "tasks": [
+    {
+      "key": "NOP",
+      "group": "status",
+      "packet": "00000000000000000000000000000000",
+      "experimental": false
+    },
+    {
+      "key": "ALM:0",
+      "group": "alarms",
+      "packet": "05000000000000000000000000000000",
+      "experimental": false
+    },
+    {
+      "key": "ALM:1",
+      "group": "alarms",
+      "packet": "05000000010000000000000000000000",
+      "experimental": false
+    },
+    {
+      "key": "ID:00:00:8",
+      "group": "identity",
+      "packet": "03000000000008000000000000000000",
+      "experimental": false
+    },
+    {
+      "key": "ID:00:08:2",
+      "group": "identity",
+      "packet": "03000000000802000000000000000000",
+      "experimental": false
+    },
+    {
+      "key": "ID:02:00:1",
+      "group": "identity",
+      "packet": "03000000020001000000000000000000",
+      "experimental": false
+    },
+    {
+      "key": "PRM:0001",
+      "group": "parameters",
+      "packet": "01000000010002000000000000000000",
+      "experimental": false
+    },
+    {
+      "key": "PRM:0002",
+      "group": "parameters",
+      "packet": "01000000020002000000000000000000",
+      "experimental": false
+    },
+    {
+      "key": "PRM:0003",
+      "group": "parameters",
+      "packet": "01000000030002000000000000000000",
+      "experimental": false
+    },
+    {
+      "key": "PRM:0004",
+      "group": "parameters",
+      "packet": "01000000040002000000000000000000",
+      "experimental": false
+    },
+    {
+      "key": "PRM:0005",
+      "group": "parameters",
+      "packet": "01000000050002000000000000000000",
+      "experimental": false
+    },
+    {
+      "key": "PRM:0006",
+      "group": "parameters",
+      "packet": "01000000060002000000000000000000",
+      "experimental": false
+    },
+    {
+      "key": "PRM:0007",
+      "group": "parameters",
+      "packet": "01000000070002000000000000000000",
+      "experimental": false
+    },
+    {
+      "key": "PRM:0008",
+      "group": "parameters",
+      "packet": "01000000080002000000000000000000",
+      "experimental": false
+    },
+    {
+      "key": "PRM:0009",
+      "group": "parameters",
+      "packet": "01000000090002000000000000000000",
+      "experimental": false
+    },
+    {
+      "key": "PRM:000C",
+      "group": "parameters",
+      "packet": "010000000c0002000000000000000000",
+      "experimental": false
+    },
+    {
+      "key": "PRM:000E",
+      "group": "parameters",
+      "packet": "010000000e0002000000000000000000",
+      "experimental": false
+    },
+    {
+      "key": "PRM:000F",
+      "group": "parameters",
+      "packet": "010000000f0002000000000000000000",
+      "experimental": false
+    },
+    {
+      "key": "PRM:0011",
+      "group": "parameters",
+      "packet": "01000000110002000000000000000000",
+      "experimental": false
+    },
+    {
+      "key": "PRM:0012",
+      "group": "parameters",
+      "packet": "01000000120002000000000000000000",
+      "experimental": false
+    },
+    {
+      "key": "PRM:0013",
+      "group": "parameters",
+      "packet": "01000000130002000000000000000000",
+      "experimental": false
+    },
+    {
+      "key": "PRM:0014",
+      "group": "parameters",
+      "packet": "01000000140002000000000000000000",
+      "experimental": false
+    },
+    {
+      "key": "PRM:0015",
+      "group": "parameters",
+      "packet": "01000000150002000000000000000000",
+      "experimental": false
+    },
+    {
+      "key": "PRM:0016",
+      "group": "parameters",
+      "packet": "01000000160002000000000000000000",
+      "experimental": false
+    },
+    {
+      "key": "PRM:0017",
+      "group": "parameters",
+      "packet": "01000000170002000000000000000000",
+      "experimental": false
+    },
+    {
+      "key": "PRM:0018",
+      "group": "parameters",
+      "packet": "01000000180002000000000000000000",
+      "experimental": false
+    },
+    {
+      "key": "PRM:001A",
+      "group": "parameters",
+      "packet": "010000001a0002000000000000000000",
+      "experimental": false
+    },
+    {
+      "key": "PRM:001B",
+      "group": "parameters",
+      "packet": "010000001b0002000000000000000000",
+      "experimental": false
+    },
+    {
+      "key": "PRM:001C",
+      "group": "parameters",
+      "packet": "010000001c0002000000000000000000",
+      "experimental": false
+    },
+    {
+      "key": "PRM:001D",
+      "group": "parameters",
+      "packet": "010000001d0002000000000000000000",
+      "experimental": false
+    },
+    {
+      "key": "PRM:001E",
+      "group": "parameters",
+      "packet": "010000001e0002000000000000000000",
+      "experimental": false
+    },
+    {
+      "key": "PRM:001F",
+      "group": "parameters",
+      "packet": "010000001f0002000000000000000000",
+      "experimental": false
+    },
+    {
+      "key": "PRM:0020",
+      "group": "parameters",
+      "packet": "01000000200002000000000000000000",
+      "experimental": false
+    },
+    {
+      "key": "PRM:0021",
+      "group": "parameters",
+      "packet": "01000000210002000000000000000000",
+      "experimental": false
+    },
+    {
+      "key": "PRM:0022",
+      "group": "parameters",
+      "packet": "01000000220002000000000000000000",
+      "experimental": false
+    },
+    {
+      "key": "PRM:0023",
+      "group": "parameters",
+      "packet": "01000000230002000000000000000000",
+      "experimental": false
+    },
+    {
+      "key": "PRM:0024",
+      "group": "parameters",
+      "packet": "01000000240002000000000000000000",
+      "experimental": false
+    },
+    {
+      "key": "PRM:0025",
+      "group": "parameters",
+      "packet": "01000000250002000000000000000000",
+      "experimental": false
+    },
+    {
+      "key": "PRM:0026",
+      "group": "parameters",
+      "packet": "01000000260002000000000000000000",
+      "experimental": false
+    },
+    {
+      "key": "PRM:0027",
+      "group": "parameters",
+      "packet": "01000000270002000000000000000000",
+      "experimental": false
+    },
+    {
+      "key": "PRM:0028",
+      "group": "parameters",
+      "packet": "01000000280004000000000000000000",
+      "experimental": false
+    },
+    {
+      "key": "PRM:002A",
+      "group": "parameters",
+      "packet": "010000002a0002000000000000000000",
+      "experimental": false
+    },
+    {
+      "key": "PRM:002B",
+      "group": "parameters",
+      "packet": "010000002b0004000000000000000000",
+      "experimental": false
+    },
+    {
+      "key": "PRM:002D",
+      "group": "parameters",
+      "packet": "010000002d0002000000000000000000",
+      "experimental": false
+    },
+    {
+      "key": "PRM:002E",
+      "group": "parameters",
+      "packet": "010000002e0002000000000000000000",
+      "experimental": false
+    },
+    {
+      "key": "PRM:002F",
+      "group": "parameters",
+      "packet": "010000002f0004000000000000000000",
+      "experimental": false
+    },
+    {
+      "key": "PRM:0031",
+      "group": "parameters",
+      "packet": "01000000310004000000000000000000",
+      "experimental": false
+    },
+    {
+      "key": "PRM:0033",
+      "group": "parameters",
+      "packet": "01000000330004000000000000000000",
+      "experimental": false
+    },
+    {
+      "key": "PRM:0035",
+      "group": "parameters",
+      "packet": "01000000350002000000000000000000",
+      "experimental": false
+    },
+    {
+      "key": "PRM:0037",
+      "group": "parameters",
+      "packet": "01000000370002000000000000000000",
+      "experimental": false
+    },
+    {
+      "key": "PRM:0038",
+      "group": "parameters",
+      "packet": "01000000380002000000000000000000",
+      "experimental": false
+    },
+    {
+      "key": "MON:80",
+      "group": "monitor",
+      "packet": "30000000000000000000000080000000",
+      "experimental": false
+    },
+    {
+      "key": "MON:21",
+      "group": "monitor",
+      "packet": "30000000000000000000000021000000",
+      "experimental": false
+    },
+    {
+      "key": "MON:43",
+      "group": "monitor",
+      "packet": "30000000000000000000000043000000",
+      "experimental": false
+    },
+    {
+      "key": "MON:65",
+      "group": "monitor",
+      "packet": "30000000000000000000000065000000",
+      "experimental": false
+    },
+    {
+      "key": "MON:A9",
+      "group": "monitor",
+      "packet": "300000000000000000000000a9000000",
+      "experimental": false
+    },
+    {
+      "key": "MON:0B",
+      "group": "monitor",
+      "packet": "3000000000000000000000000b000000",
+      "experimental": false
+    },
+    {
+      "key": "EEP:0001",
+      "group": "eeprom",
+      "packet": "1b000000010002000000000000000000",
+      "experimental": true
+    },
+    {
+      "key": "EEP:0002",
+      "group": "eeprom",
+      "packet": "1b000000020002000000000000000000",
+      "experimental": true
+    },
+    {
+      "key": "EEP:0003",
+      "group": "eeprom",
+      "packet": "1b000000030002000000000000000000",
+      "experimental": true
+    },
+    {
+      "key": "EEP:0004",
+      "group": "eeprom",
+      "packet": "1b000000040002000000000000000000",
+      "experimental": true
+    },
+    {
+      "key": "EEP:0005",
+      "group": "eeprom",
+      "packet": "1b000000050002000000000000000000",
+      "experimental": true
+    },
+    {
+      "key": "EEP:0006",
+      "group": "eeprom",
+      "packet": "1b000000060002000000000000000000",
+      "experimental": true
+    },
+    {
+      "key": "EEP:0007",
+      "group": "eeprom",
+      "packet": "1b000000070002000000000000000000",
+      "experimental": true
+    },
+    {
+      "key": "EEP:0008",
+      "group": "eeprom",
+      "packet": "1b000000080002000000000000000000",
+      "experimental": true
+    },
+    {
+      "key": "EEP:0009",
+      "group": "eeprom",
+      "packet": "1b000000090002000000000000000000",
+      "experimental": true
+    },
+    {
+      "key": "EEP:000C",
+      "group": "eeprom",
+      "packet": "1b0000000c0002000000000000000000",
+      "experimental": true
+    },
+    {
+      "key": "EEP:000E",
+      "group": "eeprom",
+      "packet": "1b0000000e0002000000000000000000",
+      "experimental": true
+    },
+    {
+      "key": "EEP:000F",
+      "group": "eeprom",
+      "packet": "1b0000000f0002000000000000000000",
+      "experimental": true
+    },
+    {
+      "key": "EEP:0011",
+      "group": "eeprom",
+      "packet": "1b000000110002000000000000000000",
+      "experimental": true
+    },
+    {
+      "key": "EEP:0012",
+      "group": "eeprom",
+      "packet": "1b000000120002000000000000000000",
+      "experimental": true
+    },
+    {
+      "key": "EEP:0013",
+      "group": "eeprom",
+      "packet": "1b000000130002000000000000000000",
+      "experimental": true
+    },
+    {
+      "key": "EEP:0014",
+      "group": "eeprom",
+      "packet": "1b000000140002000000000000000000",
+      "experimental": true
+    },
+    {
+      "key": "EEP:0015",
+      "group": "eeprom",
+      "packet": "1b000000150002000000000000000000",
+      "experimental": true
+    },
+    {
+      "key": "EEP:0016",
+      "group": "eeprom",
+      "packet": "1b000000160002000000000000000000",
+      "experimental": true
+    },
+    {
+      "key": "EEP:0017",
+      "group": "eeprom",
+      "packet": "1b000000170002000000000000000000",
+      "experimental": true
+    },
+    {
+      "key": "EEP:0018",
+      "group": "eeprom",
+      "packet": "1b000000180002000000000000000000",
+      "experimental": true
+    },
+    {
+      "key": "EEP:001A",
+      "group": "eeprom",
+      "packet": "1b0000001a0002000000000000000000",
+      "experimental": true
+    },
+    {
+      "key": "EEP:001B",
+      "group": "eeprom",
+      "packet": "1b0000001b0002000000000000000000",
+      "experimental": true
+    },
+    {
+      "key": "EEP:001C",
+      "group": "eeprom",
+      "packet": "1b0000001c0002000000000000000000",
+      "experimental": true
+    },
+    {
+      "key": "EEP:001D",
+      "group": "eeprom",
+      "packet": "1b0000001d0002000000000000000000",
+      "experimental": true
+    },
+    {
+      "key": "EEP:001E",
+      "group": "eeprom",
+      "packet": "1b0000001e0002000000000000000000",
+      "experimental": true
+    },
+    {
+      "key": "EEP:001F",
+      "group": "eeprom",
+      "packet": "1b0000001f0002000000000000000000",
+      "experimental": true
+    },
+    {
+      "key": "EEP:0020",
+      "group": "eeprom",
+      "packet": "1b000000200002000000000000000000",
+      "experimental": true
+    },
+    {
+      "key": "EEP:0021",
+      "group": "eeprom",
+      "packet": "1b000000210002000000000000000000",
+      "experimental": true
+    },
+    {
+      "key": "EEP:0022",
+      "group": "eeprom",
+      "packet": "1b000000220002000000000000000000",
+      "experimental": true
+    },
+    {
+      "key": "EEP:0023",
+      "group": "eeprom",
+      "packet": "1b000000230002000000000000000000",
+      "experimental": true
+    },
+    {
+      "key": "EEP:0024",
+      "group": "eeprom",
+      "packet": "1b000000240002000000000000000000",
+      "experimental": true
+    },
+    {
+      "key": "EEP:0025",
+      "group": "eeprom",
+      "packet": "1b000000250002000000000000000000",
+      "experimental": true
+    },
+    {
+      "key": "EEP:0026",
+      "group": "eeprom",
+      "packet": "1b000000260002000000000000000000",
+      "experimental": true
+    },
+    {
+      "key": "EEP:0027",
+      "group": "eeprom",
+      "packet": "1b000000270002000000000000000000",
+      "experimental": true
+    },
+    {
+      "key": "EEP:0028",
+      "group": "eeprom",
+      "packet": "1b000000280004000000000000000000",
+      "experimental": true
+    },
+    {
+      "key": "EEP:002A",
+      "group": "eeprom",
+      "packet": "1b0000002a0002000000000000000000",
+      "experimental": true
+    },
+    {
+      "key": "EEP:002B",
+      "group": "eeprom",
+      "packet": "1b0000002b0004000000000000000000",
+      "experimental": true
+    },
+    {
+      "key": "EEP:002D",
+      "group": "eeprom",
+      "packet": "1b0000002d0002000000000000000000",
+      "experimental": true
+    },
+    {
+      "key": "EEP:002E",
+      "group": "eeprom",
+      "packet": "1b0000002e0002000000000000000000",
+      "experimental": true
+    },
+    {
+      "key": "EEP:002F",
+      "group": "eeprom",
+      "packet": "1b0000002f0004000000000000000000",
+      "experimental": true
+    },
+    {
+      "key": "EEP:0031",
+      "group": "eeprom",
+      "packet": "1b000000310004000000000000000000",
+      "experimental": true
+    },
+    {
+      "key": "EEP:0033",
+      "group": "eeprom",
+      "packet": "1b000000330004000000000000000000",
+      "experimental": true
+    },
+    {
+      "key": "EEP:0035",
+      "group": "eeprom",
+      "packet": "1b000000350002000000000000000000",
+      "experimental": true
+    },
+    {
+      "key": "EEP:0037",
+      "group": "eeprom",
+      "packet": "1b000000370002000000000000000000",
+      "experimental": true
+    },
+    {
+      "key": "EEP:0038",
+      "group": "eeprom",
+      "packet": "1b000000380002000000000000000000",
+      "experimental": true
+    }
+  ],
+  "catalog_sha256": "1f6399a9f9b96dc87de58cf98558c77923da1c1c211dc83b99930ab5a641fe48"
+}

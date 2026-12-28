@@ -1,0 +1,22 @@
+{
+  "product_id": null,
+  "software_version_raw": null,
+  "segments": [
+    {
+      "key": "ID:00:00:8",
+      "quality": "missing",
+      "group": "identity"
+    },
+    {
+      "key": "ID:00:08:2",
+      "quality": "missing",
+      "group": "identity"
+    },
+    {
+      "key": "ID:02:00:1",
+      "quality": "missing",
+      "group": "identity"
+    }
+  ],
+  "note": "SGDB returns a generic product ID, not necessarily the exact model or serial number."
+}

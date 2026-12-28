@@ -1,0 +1,15 @@
+{
+  "note": "Current alarms captured after native CONNECT may already have been cleared by firmware ALM_CLR(0). Ten history bytes are retained verbatim.",
+  "reads": [
+    {
+      "key": "ALM:0",
+      "quality": "missing",
+      "group": "alarms"
+    },
+    {
+      "key": "ALM:1",
+      "quality": "missing",
+      "group": "alarms"
+    }
+  ]
+}

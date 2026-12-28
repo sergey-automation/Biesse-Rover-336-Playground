@@ -1,0 +1,46 @@
+﻿number;description;size;unit;41_RAM_hex;41_RAM_quality;41_EEPROM_candidate_hex;41_EEPROM_quality;41_RAM_vs_EEPROM;42_RAM_hex;42_RAM_quality;42_EEPROM_candidate_hex;42_EEPROM_quality;42_RAM_vs_EEPROM;43_RAM_hex;43_RAM_quality;43_EEPROM_candidate_hex;43_EEPROM_quality;43_RAM_vs_EEPROM;44_RAM_hex;44_RAM_quality;44_EEPROM_candidate_hex;44_EEPROM_quality;44_RAM_vs_EEPROM
+Cn-0001;Битовые настройки 1;2;bit;;missing;;missing;unavailable;;missing;;missing;unavailable;;missing;;missing;unavailable;;missing;;missing;unavailable
+Cn-0002;Битовые настройки 2;2;bit;;missing;;missing;unavailable;;missing;;missing;unavailable;;missing;;missing;unavailable;;missing;;missing;unavailable
+Cn-0003;Инерция нагрузки;2;%;;missing;;missing;unavailable;;missing;;missing;unavailable;;missing;;missing;unavailable;;missing;;missing;unavailable
+Cn-0004;Усиление контура скорости;2;0.1 Hz;;missing;;missing;unavailable;;missing;;missing;unavailable;;missing;;missing;unavailable;;missing;;missing;unavailable
+Cn-0005;Постоянная интегрирования контура скорости;2;0.01 ms;;missing;;missing;unavailable;;missing;;missing;unavailable;;missing;;missing;unavailable;;missing;;missing;unavailable
+Cn-0006;Момент аварийной остановки;2;%;;missing;;missing;unavailable;;missing;;missing;unavailable;;missing;;missing;unavailable;;missing;;missing;unavailable
+Cn-0007;Зона приближения к заданной позиции;2;reference_unit;;missing;;missing;unavailable;;missing;;missing;unavailable;;missing;;missing;unavailable;;missing;;missing;unavailable
+Cn-0008;Ограничение момента вперёд;2;%;;missing;;missing;unavailable;;missing;;missing;unavailable;;missing;;missing;unavailable;;missing;;missing;unavailable
+Cn-0009;Ограничение момента назад;2;%;;missing;;missing;unavailable;;missing;;missing;unavailable;;missing;;missing;unavailable;;missing;;missing;unavailable
+Cn-000C;Порог переключения режима по моменту;2;%;;missing;;missing;unavailable;;missing;;missing;unavailable;;missing;;missing;unavailable;;missing;;missing;unavailable
+Cn-000E;Порог переключения режима по ускорению;2;0.167 rev/s^2;;missing;;missing;unavailable;;missing;;missing;unavailable;;missing;;missing;unavailable;;missing;;missing;unavailable
+Cn-000F;Порог переключения режима по ошибке в импульсах;2;pulse;;missing;;missing;unavailable;;missing;;missing;unavailable;;missing;;missing;unavailable;;missing;;missing;unavailable
+Cn-0011;Число импульсов энкодера за оборот;2;pulse/rev;;missing;;missing;unavailable;;missing;;missing;unavailable;;missing;;missing;unavailable;;missing;;missing;unavailable
+Cn-0012;Задержка от команды тормоза до Servo OFF;2;10 ms;;missing;;missing;unavailable;;missing;;missing;unavailable;;missing;;missing;unavailable;;missing;;missing;unavailable
+Cn-0013;Битовые настройки 3;2;bit;;missing;;missing;unavailable;;missing;;missing;unavailable;;missing;;missing;unavailable;;missing;;missing;unavailable
+Cn-0014;Битовые настройки 4;2;bit;;missing;;missing;unavailable;;missing;;missing;unavailable;;missing;;missing;unavailable;;missing;;missing;unavailable
+Cn-0015;Скорость срабатывания тормоза при вращении;2;rev/min;;missing;;missing;unavailable;;missing;;missing;unavailable;;missing;;missing;unavailable;;missing;;missing;unavailable
+Cn-0016;Задержка от Servo OFF до включения тормоза при вращении;2;10 ms;;missing;;missing;unavailable;;missing;;missing;unavailable;;missing;;missing;unavailable;;missing;;missing;unavailable
+Cn-0017;Постоянная фильтра задания момента;2;us;;missing;;missing;unavailable;;missing;;missing;unavailable;;missing;;missing;unavailable;;missing;;missing;unavailable
+Cn-0018;Постоянная второго фильтра задания момента;2;us;;missing;;missing;unavailable;;missing;;missing;unavailable;;missing;;missing;unavailable;;missing;;missing;unavailable
+Cn-001A;Усиление контура положения;2;0.01/s;;missing;;missing;unavailable;;missing;;missing;unavailable;;missing;;missing;unavailable;;missing;;missing;unavailable
+Cn-001B;Зона завершения позиционирования;2;reference_unit;;missing;;missing;unavailable;;missing;;missing;unavailable;;missing;;missing;unavailable;;missing;;missing;unavailable
+Cn-001C;Смещение (bias);2;100 reference_unit/s;;missing;;missing;unavailable;;missing;;missing;unavailable;;missing;;missing;unavailable;;missing;;missing;unavailable
+Cn-001D;Компенсация прямой связи;2;%;;missing;;missing;unavailable;;missing;;missing;unavailable;;missing;;missing;unavailable;;missing;;missing;unavailable
+Cn-001E;Предел ошибки положения;2;reference_unit;;missing;;missing;unavailable;;missing;;missing;unavailable;;missing;;missing;unavailable;;missing;;missing;unavailable
+Cn-001F;Линейное ускорение/замедление, ступень 1;2;10000 reference_unit/s^2;;missing;;missing;unavailable;;missing;;missing;unavailable;;missing;;missing;unavailable;;missing;;missing;unavailable
+Cn-0020;Линейное ускорение/замедление, ступень 2;2;10000 reference_unit/s^2;;missing;;missing;unavailable;;missing;;missing;unavailable;;missing;;missing;unavailable;;missing;;missing;unavailable
+Cn-0021;Скорость переключения ступеней ускорения;2;100 reference_unit/s;;missing;;missing;unavailable;;missing;;missing;unavailable;;missing;;missing;unavailable;;missing;;missing;unavailable
+Cn-0022;Скорость поиска нуля 1;2;100 reference_unit/s;;missing;;missing;unavailable;;missing;;missing;unavailable;;missing;;missing;unavailable;;missing;;missing;unavailable
+Cn-0023;Скорость поиска нуля 2;2;100 reference_unit/s;;missing;;missing;unavailable;;missing;;missing;unavailable;;missing;;missing;unavailable;;missing;;missing;unavailable
+Cn-0024;Числитель электронной передачи B;2;;;missing;;missing;unavailable;;missing;;missing;unavailable;;missing;;missing;unavailable;;missing;;missing;unavailable
+Cn-0025;Знаменатель электронной передачи A;2;;;missing;;missing;unavailable;;missing;;missing;unavailable;;missing;;missing;unavailable;;missing;;missing;unavailable
+Cn-0026;Время скользящего усреднения;2;100 us;;missing;;missing;unavailable;;missing;;missing;unavailable;;missing;;missing;unavailable;;missing;;missing;unavailable
+Cn-0027;Фильтр задания прямой связи;2;us;;missing;;missing;unavailable;;missing;;missing;unavailable;;missing;;missing;unavailable;;missing;;missing;unavailable
+Cn-0028;Конечное расстояние при поиске нуля;4;reference_unit;;missing;;missing;unavailable;;missing;;missing;unavailable;;missing;;missing;unavailable;;missing;;missing;unavailable
+Cn-002A;Ширина зоны начала координат;2;reference_unit;;missing;;missing;unavailable;;missing;;missing;unavailable;;missing;;missing;unavailable;;missing;;missing;unavailable
+Cn-002B;Конечное расстояние при внешнем позиционировании;4;reference_unit;;missing;;missing;unavailable;;missing;;missing;unavailable;;missing;;missing;unavailable;;missing;;missing;unavailable
+Cn-002D;Смещение экспоненциального ускорения/замедления;2;500 reference_unit/s;;missing;;missing;unavailable;;missing;;missing;unavailable;;missing;;missing;unavailable;;missing;;missing;unavailable
+Cn-002E;Постоянная экспоненциального ускорения/замедления;2;100 us;;missing;;missing;unavailable;;missing;;missing;unavailable;;missing;;missing;unavailable;;missing;;missing;unavailable
+Cn-002F;Программный предел вперёд;4;reference_unit;;missing;;missing;unavailable;;missing;;missing;unavailable;;missing;;missing;unavailable;;missing;;missing;unavailable
+Cn-0031;Программный предел назад;4;reference_unit;;missing;;missing;unavailable;;missing;;missing;unavailable;;missing;;missing;unavailable;;missing;;missing;unavailable
+Cn-0033;Смещение нуля абсолютного энкодера;4;reference_unit;;missing;;missing;unavailable;;missing;;missing;unavailable;;missing;;missing;unavailable;;missing;;missing;unavailable
+Cn-0035;Компенсация контура скорости;2;;;missing;;missing;unavailable;;missing;;missing;unavailable;;missing;;missing;unavailable;;missing;;missing;unavailable
+Cn-0037;Выбор модели двигателя;2;;;missing;;missing;unavailable;;missing;;missing;unavailable;;missing;;missing;unavailable;;missing;;missing;unavailable
+Cn-0038;Напряжение питания энкодера PG;2;0.1 mV;;missing;;missing;unavailable;;missing;;missing;unavailable;;missing;;missing;unavailable;;missing;;missing;unavailable

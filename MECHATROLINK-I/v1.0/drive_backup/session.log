@@ -1,0 +1,21 @@
+
+=== 2026-12-28T12:32:05.180+00:00 ===
+>>> 2026-12-28T12:32:05.180+00:00 help
+MECHATROLINK-I Controller v1.7 diagnostic only. OFFLINE on reset.
+Connection sequence: NOP -> DISCONNECT x4 (>=2 cycles) -> CONNECT -> ID_RD ...
+start <hex_address> <async|sync> <2..32> <ms|mult> <rise|fall> <current|previous> [ver XX] [com XX] [nowdt] [syn]
+start3 <X_hex> <Y_hex> <Z_hex> <async|sync> <2..32> <ms|mult> <rise|fall> <current|previous> [ver XX] [com XX] [nowdt] [syn]
+watch4 <X_hex> <Y_hex> <Z_hex> <C_hex> async 2 ms <rise|fall> <current|previous> [ver XX] [com XX] [nowdt] [syn] (NOP only)
+start4 <X_hex> <Y_hex> <Z_hex> <C_hex> <async|sync> <2..32> <ms|mult> <rise|fall> <current|previous> [ver XX] [com XX] [nowdt] [syn]
+ver: CONNECT byte 4 (default 0x10 for MECHATROLINK-I). com: CONNECT byte 5 = COM_MODE (EXMOD/SYNCMOD/DTMOD).
+nowdt: keep the WDT request byte at 00 for the whole scan (tests the expected initial WDT).
+syn: send an optional address-FF sync frame at the head of every cycle (body zeros; frame undocumented for ML-I).
+app <hex_address> <async|sync> <2..32> <ms|mult> <rise|fall> <current|previous> <32 hex chars>
+app: single-shot frame (byte 15 = WDT, set here); all codes accepted, nothing rejected.
+Any valid reply is accepted; alarm/status bits are shown in the event, not enforced.
+Four-station scheduling is experimental. Optional FF sync frame via the syn token.
+No automatic restart; stop ends traffic; control power only, main power isolated.
+status | stop | help
+>>> 2026-12-28T12:32:05.983+00:00 stop
+[3849133929 us] STOP addr=41 phase_model=P1 already offline TX=1 RX=1 invalid=0 CRC=0 WDT_echo=0 WDT_seq=0 WDT_good=0 missed=0 slot_gap_max=0us late_gt10us=0 work_max=0us jitter_max=0us dropped=0 phy_max=0us decode_max=0us overrun=0us matches=0 mismatches=0 step=2 connect_confirmed=1
+ last validated app: 0E E6 87 09 10 05 02 00 00 00 00 00 00 00 00 11
