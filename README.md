@@ -53,3 +53,39 @@ The first steps: protocol research, command definitions, firmware planning, and 
 Just the beginning.
 
 ![MECHATROLINK-I Diagnostic Panel v1.0](MECHATROLINK-I/v1.0/MECHATROLINK_V1.0.png)
+
+## December 21, 2026 — They're Talking. Almost.
+
+Raspberry Pi Pico successfully communicates with all four original Yaskawa SGDB servo drives over MECHATROLINK-I.
+
+Each drive responds to its own address, while nonexistent devices remain silent. However, every command still receives the same NOP (`0x00`) response.
+
+Quite a conversation.
+
+## December 28, 2026 — Finally, CONNECT!
+
+After numerous experiments, we successfully established communication at the MECHATROLINK-I application layer.
+
+Received a confirmed `0x0E` response. Identification data, operating parameters, and EEPROM parameter data were retrieved and saved from all four servo drives.
+
+## December 29, 2026 — Bringing a Dinosaur Back to Life
+
+The original Biesse computer has been repaired and successfully booted with its original XNC software.
+
+And inside — a whopping **8 GB solid-state drive!** Pretty cool!
+
+And a hello to [EsterSpS back in 2016](https://en.cncarena.com/forum/thread/310574-biesse-rover-336-xnc-1-2-software/) — ten years later, this old machine is still getting some love!
+
+## December 29, 2026 — Why Make Software Do What Hardware Can?
+
+Until now, our Raspberry Pi Pico was essentially acting as a digital oscilloscope, capturing signals at 40 MHz and heroically decoding Manchester encoding in software.
+
+A complete exchange with a single servo drive took approximately 1500 µs, with only 2000 µs available per communication cycle.
+
+And we have four drives. The math was unforgiving.
+
+We are now moving Manchester decoding to the dedicated PIO hardware of the same RP2040 microcontroller.
+
+The immediate goal is four drives within a 2 ms cycle. Ideally, up to 14 devices, matching industrial MECHATROLINK-I controllers.
+
+No deadlines. Just engineering curiosity that has gone slightly out of control.
